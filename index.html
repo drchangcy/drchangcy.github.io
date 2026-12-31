@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Chang Chew Yoong | About Me & Course Hub</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    if (typeof tailwind === "undefined") document.documentElement.classList.add("no-tailwind");
+    else tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#0a66c2',
+              dark: '#084b8a',
+              slate: '#0f172a',
+              bg: '#f3f6f8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(180deg, #eef3f7 0%, #f8fafc 100%);
+      color: #1f2937;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0a66c2 0%, #0f172a 100%);
+    }
+    .panel {
+      display: none;
+      animation: fadeUp 0.3s ease forwards;
+    }
+    .panel.active {
+      display: block;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .badge-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .badge-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.14);
+    }
+    /* Custom scrollbar for horizontal pill nav on very small screens */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  <link rel="stylesheet" href="assets/bio-fallback.css">
+  <noscript><style>.panel{display:block!important}.tab-btn{display:none!important}</style></noscript>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <header class="flex flex-wrap items-center justify-between gap-4 mb-5 px-1">
+      <a href="index.html" class="font-extrabold text-slate-900 text-lg">Dr. Chang CY</a>
+      <nav class="flex items-center gap-5 text-sm font-semibold" aria-label="Main navigation">
+        <a href="index.html" aria-current="page" class="text-brand-blue">About Me</a>
+        <a href="courses/index.html" class="text-slate-700 hover:text-brand-blue">Courses &amp; Modules</a>
+      </nav>
+    </header>
+    <!-- HERO SECTION -->
+    <section class="hero-gradient text-white rounded-3xl p-6 sm:p-8 lg:p-10 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Hero Left Content -->
+      <div class="lg:col-span-7 flex flex-col gap-5">
+        <div class="inline-flex items-center gap-2.5 self-start bg-white/10 border border-white/20 backdrop-blur-md rounded-full px-4 py-2 text-xs sm:text-sm font-semibold tracking-wide">
+          
+          City University of Seattle · Faculty & Course Hub
+        </div>
+
+        <div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Dr. Chang Chew Yoong
+          </h1>
+          <p class="mt-4 text-base sm:text-lg text-white/90 leading-relaxed max-w-2xl">
+            Lecturer, strategist, technologist, and lifelong learner with a strong blend of academic depth, industry leadership,
+            and practical business insight.
+          </p>
+        </div>
+
+        <!-- Core Certifications Strip in Hero -->
+        <div class="bg-white/10 border border-white/15 backdrop-blur-sm rounded-2xl p-4">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-200">Core Certifications</span>
+            <button onclick="openTab('credentials')" class="text-xs font-semibold text-white hover:text-sky-200 underline underline-offset-2 transition cursor-pointer">
+              View all 10 badges &rarr;
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span title="Certified Business Process Analyst" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-100 border border-amber-300/30">IIBA CBPA</span>
+            <span title="Certified Data Management Professional" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-400/20 text-emerald-100 border border-emerald-300/30">CDMP</span>
+            <span title="AWS Certified Solutions Architect – Associate" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-400/20 text-sky-100 border border-sky-300/30">AWS-SAA</span>
+            <span title="Claude Certified Architect – Foundation" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-400/20 text-purple-100 border border-purple-300/30">CCAR-F</span>
+            <span title="Claude Certified Architect – Professional" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-400/20 text-purple-100 border border-purple-300/30">CCAR-P</span>
+            <span title="Cisco Certified Network Professional" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-400/20 text-cyan-100 border border-cyan-300/30">CCNP</span>
+            <span title="Project Management Professional" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-400/20 text-indigo-100 border border-indigo-300/30">PMP</span>
+            <span title="Certified ScrumMaster" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-400/20 text-indigo-100 border border-indigo-300/30">CSM</span>
+            <span title="Certified Scrum Product Owner" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-400/20 text-indigo-100 border border-indigo-300/30">CSPO</span>
+            <span title="PRINCE2 Practitioner" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-400/20 text-indigo-100 border border-indigo-300/30">PRINCE2 Practitioner</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#tabs" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-white text-brand-dark font-bold text-sm hover:bg-sky-50 hover:-translate-y-0.5 transition shadow-sm">
+            Explore Bio
+          </a>
+          <button onclick="openTab('about')" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-transparent text-white border border-white/35 font-bold text-sm hover:bg-white/10 hover:-translate-y-0.5 transition cursor-pointer">
+            Read About Me
+          </button>
+          <a href="courses/index.html" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-sky-100 text-brand-dark font-bold text-sm hover:bg-white transition">Browse Courses &rarr;</a>
+        </div>
+      </div>
+
+      <!-- Hero Right Profile Card -->
+      <aside class="lg:col-span-5 bg-white/10 border border-white/15 backdrop-blur-md rounded-2xl p-5 flex flex-col gap-4">
+        <div class="flex flex-col items-center text-center gap-3">
+          <div class="w-56 sm:w-64 aspect-[8/9] rounded-2xl overflow-hidden border-2 border-white/25 bg-gradient-to-b from-white/20 to-white/5 shadow-lg flex items-center justify-center relative" id="profilePhotoBox">
+            <img
+              src="assets/dr-chang.webp"
+              alt="Dr. Chang Chew Yoong"
+              class="w-full h-full object-cover object-top"
+            >
+          </div>
+        </div>
+
+        <div class="grid gap-2.5">
+          <div class="p-3 rounded-xl bg-white/10 border border-white/10 text-sm text-sky-50 leading-snug">
+            <strong class="block text-white font-semibold mb-0.5">Academic + Industry</strong>
+            Engineering, business, analytics, leadership, and teaching in one integrated profile.
+          </div>
+          <div class="p-3 rounded-xl bg-white/10 border border-white/10 text-sm text-sky-50 leading-snug">
+            <strong class="block text-white font-semibold mb-0.5">Global Perspective</strong>
+            Cultural roots in Malaysia with active academic and professional work in Seattle.
+          </div>
+          <div class="p-3 rounded-xl bg-white/10 border border-white/10 text-sm text-sky-50 leading-snug">
+            <strong class="block text-white font-semibold mb-0.5">Teaching Focus</strong>
+            AI, analytics, decision-making, project leadership, and technology management.
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- STICKY PILL NAVIGATION -->
+    <div id="tabs" class="sticky top-0 z-30 py-4 bg-gradient-to-b from-[#f3f6f8]/95 via-[#f3f6f8]/90 to-transparent backdrop-blur-sm">
+      <nav class="flex gap-1.5 overflow-x-auto no-scrollbar bg-white border border-slate-200 shadow-sm rounded-full p-1.5 w-full sm:w-max max-w-full" role="tablist" aria-label="Bio Tabs">
+        <button class="tab-btn active whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold transition cursor-pointer" role="tab" data-tab="home">Home</button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold transition cursor-pointer" role="tab" data-tab="about">About Me</button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold transition cursor-pointer" role="tab" data-tab="career">Career</button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold transition cursor-pointer" role="tab" data-tab="credentials">Credentials &amp; Badges</button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold transition cursor-pointer" role="tab" data-tab="teaching">Teaching</button>
+        <button class="tab-btn whitespace-nowrap px-4 py-2.5 rounded-full text-sm font-bold transition cursor-pointer" role="tab" data-tab="recognition">Highlights</button>
+      </nav>
+    </div>
+
+    <!-- MAIN CONTENT PANELS -->
+    <main class="mt-2 space-y-6">
+
+      <!-- HOME PANEL -->
+      <section class="panel active" role="tabpanel" id="home">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Professional Summary</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-3">Clear thinking. Practical leadership. Human-centered teaching.</h2>
+            <p class="text-slate-600 leading-relaxed">
+              Dr. Chang combines the discipline of an engineer, the structure of a strategist, and the mindset of an educator.
+              His profile reflects years of experience across telecommunications, systems architecture, program leadership,
+              business analysis, and higher education.
+            </p>
+            <div class="mt-5 p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-sm leading-relaxed">
+              This version is designed so you can easily replace the bio photo without editing the code.
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Signature Positioning</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight mb-4">Bridging business, technology, and education.</h3>
+              <p class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug italic">
+                “Helping learners and organizations turn complex ideas into practical decisions with confidence.”
+              </p>
+            </div>
+            <p class="text-slate-500 text-sm mt-5 leading-relaxed">
+              This positioning works well for Brightspace, instructor bios, personal websites, and course introduction pages.
+            </p>
+          </article>
+        </div>
+
+        <!-- 3 Highlight Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Current Identity</span>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Lecturer and practitioner</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              A faculty member who teaches with real-world context, linking theory to current business and technology practice.
+            </p>
+          </article>
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Academic Depth</span>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Multi-disciplinary scholar</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              Academic preparation across engineering, business, analytics, and doctoral-level research.
+            </p>
+          </article>
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Personal Style</span>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Curious and grounded</h3>
+            <p class="text-slate-600 text-sm leading-relaxed">
+              A professional identity shaped by family, travel, reading, coding, and lifelong learning.
+            </p>
+          </article>
+        </div>
+
+        <!-- Featured Certification Badges Overview Card -->
+        <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm mt-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+            <div>
+              <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-1">Certification Overview</span>
+              <h3 class="text-xl sm:text-2xl font-bold text-slate-900">10 Credentials Across 6 Disciplines</h3>
+            </div>
+            <button onclick="openTab('credentials')" class="self-start sm:self-auto px-4 py-2 rounded-full bg-sky-50 text-brand-blue hover:bg-sky-100 text-sm font-bold transition cursor-pointer">
+              Explore Interactive Badges &rarr;
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="homeBadgeSummary">
+            <!-- Populated by JS -->
+          </div>
+        </article>
+      </section>
+
+      <!-- ABOUT ME PANEL -->
+      <section class="panel" role="tabpanel" id="about">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">About Me</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">From Malaysia to Seattle</h2>
+            <p class="text-slate-600 leading-relaxed">
+              Dr. Chang’s cultural heritage began in Kuala Lumpur, Malaysia, and his present professional journey continues in Seattle.
+              That background brings a global perspective to the classroom, shaped by diverse industries, cross-cultural collaboration,
+              and a practical understanding of how business and technology connect.
+            </p>
+            <div class="grid gap-3 mt-5">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Cultural heritage</strong>
+                Malaysian roots with international academic and professional exposure.
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Present location</strong>
+                Active in Seattle with a strong focus on higher education and applied business learning.
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Personal values</strong>
+                Discipline, curiosity, continuous improvement, and practical service to learners.
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Personal Side</span>
+            <h3 class="text-2xl font-bold text-slate-900 mb-3">Family, hobbies, and interests</h3>
+            <p class="text-slate-600 leading-relaxed">
+              Beyond professional titles, Dr. Chang values family life, personal growth, and creative curiosity.
+              His interests include reading, coding, travel, and thoughtful exploration of ideas that connect technology,
+              business, and everyday life.
+            </p>
+            <div class="flex flex-wrap gap-2.5 mt-6">
+              <span class="px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm">Family</span>
+              <span class="px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm">Reading</span>
+              <span class="px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm">Coding</span>
+              <span class="px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm">Travel</span>
+              <span class="px-4 py-2 rounded-full bg-slate-100 border border-slate-200 text-slate-700 font-semibold text-sm">Lifelong learning</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CAREER PANEL -->
+      <section class="panel" role="tabpanel" id="career">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Career Overview</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">A portfolio career with range and depth</h2>
+            <p class="text-slate-600 leading-relaxed">
+              Dr. Chang’s professional path spans consulting, architecture, entrepreneurship, technical delivery, and systems design.
+              This broad background supports an applied teaching style that connects concepts to real business and operational practice.
+            </p>
+            <div class="grid gap-3 mt-5">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Project and Business Consultant</strong>
+                Supports strategic thinking, business problem solving, and organizational improvement.
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Technical Solutions Architect</strong>
+                Designs practical and scalable technology solutions.
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Technical Program Manager</strong>
+                Leads cross-functional work across complex environments.
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Investor and Entrepreneur</strong>
+                Brings market awareness, initiative, and opportunity thinking.
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Senior Engineer in System Architecture and Design</strong>
+                Built on a deep technical foundation and structured systems thinking.
+              </div>
+            </div>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Academic Credentials</span>
+            <h3 class="text-2xl font-bold text-slate-900 mb-3">Built on continuous learning</h3>
+            <p class="text-slate-600 leading-relaxed">
+              His academic journey reflects a strong commitment to engineering, business, analytics, and advanced scholarship.
+            </p>
+            <div class="grid gap-3 mt-5">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">DBA</strong>
+                California Southern University, USA
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">MBAn</strong>
+                Universiti Sains Malaysia, Malaysia
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">MBA</strong>
+                University of Southern Queensland, Australia
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">EngD</strong>
+                University of Hertfordshire, United Kingdom
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">MSc</strong>
+                Keele University, United Kingdom
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">BSc</strong>
+                Nottingham Trent University, United Kingdom
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- CREDENTIALS & BADGES PANEL -->
+      <section class="panel" role="tabpanel" id="credentials">
+        <div class="space-y-6">
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-1">Certification Badges</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Professional validation across disciplines</h2>
+                <p class="text-slate-600 mt-1 text-sm sm:text-base">
+                  Filter by domain to explore all 10 verified certification badges.
+                </p>
+              </div>
+              <span id="badgeCount" class="inline-flex items-center self-start md:self-auto px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                Showing 10 badges
+              </span>
+            </div>
+
+            <!-- Interactive Category Filter Bar -->
+            <div class="flex flex-wrap gap-2 mb-6" id="filterBar" role="group" aria-label="Filter certification badges">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Interactive Badge Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="badgeGrid">
+              <!-- Populated by JS -->
+            </div>
+          </article>
+
+          <!-- Affiliations Card -->
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Affiliations</span>
+            <h3 class="text-2xl font-bold text-slate-900 mb-4">Connected to active professional communities</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">IET</strong>
+                Institution of Engineering and Technology
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">PMI</strong>
+                Project Management Institute
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Scrum Alliance</strong>
+                Agile and product practice community
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">IIBA</strong>
+                International Institute of Business Analysis
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">INFORMS</strong>
+                Institute for Operations Research and the Management Sciences
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-slate-900 mb-0.5">Delta Mu Delta and Golden Key</strong>
+                Recognition for academic and leadership excellence
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TEACHING PANEL -->
+      <section class="panel" role="tabpanel" id="teaching">
+        <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+          <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">City University of Seattle Portfolio</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">Courses aligned to modern business practice</h2>
+          <p class="text-slate-600 leading-relaxed max-w-3xl">
+            Dr. Chang teaches where business, analytics, project leadership, and AI meet. The portfolio reflects a practical,
+            future-focused approach for students preparing to lead in data-rich and technology-enabled environments.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6">
+            <div class="grid gap-3">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">BUS420</strong>
+                AI Business Applications
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">BUS424</strong>
+                Fundamentals of AI
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">BUS426</strong>
+                Business Analytics Decision Making
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">BUS448</strong>
+                Strategic Decision-Making Under Uncertainty
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">PM420</strong>
+                Strategic Organization Design to Project Initiation
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">PM450</strong>
+                Managing Projects under Uncertainty
+              </div>
+            </div>
+            <div class="grid gap-3 content-start">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">DA550</strong>
+                Analytic Problem Definition
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">DA560</strong>
+                Model Building and Deployment
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">ML552</strong>
+                Data Analytics and Visualization
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">MBA532</strong>
+                Operations and Technology Management
+              </div>
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-600">
+                <strong class="block text-brand-blue mb-0.5">MBA543</strong>
+                Data-Driven Decision Making
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- HIGHLIGHTS PANEL -->
+      <section class="panel" role="tabpanel" id="recognition">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm">
+            <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">Unique Moment</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-3">A memorable professional highlight</h2>
+            <p class="text-slate-600 leading-relaxed">
+              A featured T-Mobile story adds a strong narrative touch to the bio page. It helps students and visitors see
+              Dr. Chang not only as a lecturer, but also as a practitioner with visible real-world experience.
+            </p>
+
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+            <div>
+              <span class="inline-block text-xs font-extrabold text-brand-blue uppercase tracking-widest mb-2">External Reference</span>
+              <h3 class="text-2xl font-bold text-slate-900 mb-3">Read the original feature</h3>
+              <p class="text-slate-600 leading-relaxed">
+                The linked T-Mobile article provides additional professional context.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <p class="text-sm text-slate-500">
+                External reference:
+                <a class="text-brand-blue hover:text-brand-dark font-bold underline underline-offset-2 ml-1" href="https://www.t-mobile.com/news/press/chew-doesnt-choke" target="_blank" rel="noopener noreferrer">
+                  T-Mobile feature &nearr;
+                </a>
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="py-8 text-center text-sm text-slate-500">
+      Dr. Chang Chew Yoong · Personal teaching website
+    </footer>
+  </div>
+
+  <script>
+    // --- Tab Navigation Logic ---
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+
+    function openTab(tabId) {
+      tabButtons.forEach(btn => {
+        const isActive = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-selected', String(isActive));
+        btn.classList.toggle('bg-sky-100', isActive);
+        btn.classList.toggle('text-brand-blue', isActive);
+        btn.classList.toggle('text-slate-600', !isActive);
+        btn.classList.toggle('hover:bg-slate-100', !isActive);
+      });
+      panels.forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabId);
+      });
+      history.replaceState(null, "", "#" + tabId);
+      // Scroll gently to tabs if user clicked a hero CTA link
+      const tabsEl = document.getElementById('tabs');
+      if (tabsEl && window.scrollY > tabsEl.offsetTop + 40) {
+        tabsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => openTab(btn.dataset.tab));
+    });
+
+    // Set initial active tab from hash or default to 'home'
+    const initialTab = window.location.hash.replace('#', '');
+    if (initialTab && [...panels].some(panel => panel.id === initialTab)) {
+      openTab(initialTab);
+    } else {
+      openTab('home');
+    }
+
+    // --- Categorized Certification Badges Data & Interactive Filtering ---
+    const categoryStyles = {
+      'Analysis': {
+        bg: 'bg-amber-50',
+        border: 'border-amber-200',
+        text: 'text-amber-800',
+        pill: 'bg-amber-100 text-amber-800',
+        iconBg: 'bg-amber-500',
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>`
+      },
+      'Data Management': {
+        bg: 'bg-emerald-50',
+        border: 'border-emerald-200',
+        text: 'text-emerald-800',
+        pill: 'bg-emerald-100 text-emerald-800',
+        iconBg: 'bg-emerald-600',
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 5.625c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>`
+      },
+      'Cloud': {
+        bg: 'bg-sky-50',
+        border: 'border-sky-200',
+        text: 'text-sky-800',
+        pill: 'bg-sky-100 text-sky-800',
+        iconBg: 'bg-sky-600',
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/></svg>`
+      },
+      'AI': {
+        bg: 'bg-purple-50',
+        border: 'border-purple-200',
+        text: 'text-purple-800',
+        pill: 'bg-purple-100 text-purple-800',
+        iconBg: 'bg-purple-600',
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>`
+      },
+      'Networking': {
+        bg: 'bg-cyan-50',
+        border: 'border-cyan-200',
+        text: 'text-cyan-800',
+        pill: 'bg-cyan-100 text-cyan-800',
+        iconBg: 'bg-cyan-600',
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>`
+      },
+      'Project Management': {
+        bg: 'bg-indigo-50',
+        border: 'border-indigo-200',
+        text: 'text-indigo-800',
+        pill: 'bg-indigo-100 text-indigo-800',
+        iconBg: 'bg-indigo-600',
+        icon: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>`
+      }
+    };
+
+    const badges = [
+      { code: 'IIBA CBPA', category: 'Analysis', issuer: 'IIBA', desc: 'Certified Business Process Analyst' },
+      { code: 'CDMP', category: 'Data Management', issuer: 'DAMA International', desc: 'Certified Data Management Professional' },
+      { code: 'AWS-SAA', category: 'Cloud', issuer: 'Amazon Web Services', desc: 'AWS Certified Solutions Architect – Associate' },
+      { code: 'CCAR-F', category: 'AI', issuer: 'Anthropic', desc: 'Claude Certified Architect – Foundation' },
+      { code: 'CCAR-P', category: 'AI', issuer: 'Anthropic', desc: 'Claude Certified Architect – Professional' },
+      { code: 'CCNP', category: 'Networking', issuer: 'Cisco', desc: 'Cisco Certified Network Professional' },
+      { code: 'PMP', category: 'Project Management', issuer: 'PMI', desc: 'Project Management Professional' },
+      { code: 'CSM', category: 'Project Management', issuer: 'Scrum Alliance', desc: 'Certified ScrumMaster' },
+      { code: 'CSPO', category: 'Project Management', issuer: 'Scrum Alliance', desc: 'Certified Scrum Product Owner' },
+      { code: 'PRINCE2 Practitioner', category: 'Project Management', issuer: 'AXELOS / PeopleCert', desc: 'PRINCE2 Practitioner' }
+    ];
+
+    const categories = ['All', 'Analysis', 'Data Management', 'Cloud', 'AI', 'Networking', 'Project Management'];
+    let activeCategory = 'All';
+
+    const filterBar = document.getElementById('filterBar');
+    const badgeGrid = document.getElementById('badgeGrid');
+    const badgeCount = document.getElementById('badgeCount');
+    const homeBadgeSummary = document.getElementById('homeBadgeSummary');
+
+    function renderFilters() {
+      filterBar.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            type="button"
+            onclick="setBadgeFilter('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold border transition cursor-pointer ${
+              isActive
+                ? 'bg-brand-blue text-white border-brand-blue shadow-sm'
+                : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderBadges() {
+      const filtered = activeCategory === 'All'
+        ? badges
+        : badges.filter(b => b.category === activeCategory);
+
+      badgeCount.textContent = `Showing ${filtered.length} badge${filtered.length === 1 ? '' : 's'}`;
+
+      badgeGrid.innerHTML = filtered.map(b => {
+        const style = categoryStyles[b.category];
+        return `
+          <div class="badge-card flex flex-col justify-between p-5 rounded-2xl border ${style.bg} ${style.border}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="w-10 h-10 rounded-xl ${style.iconBg} flex items-center justify-center shadow-sm shrink-0">
+                ${style.icon}
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide ${style.pill}">
+                ${b.category}
+              </span>
+            </div>
+            <div class="mt-4">
+              <h4 class="text-lg font-extrabold text-slate-900 leading-tight">${b.code}</h4>
+              <p class="text-xs font-semibold ${style.text} mt-1">${b.desc}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-black/5 flex items-center justify-between text-xs text-slate-500 font-medium">
+              <span>${b.issuer}</span>
+              <span class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
+                Listed
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setBadgeFilter(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderBadges();
+    }
+
+    function renderHomeBadgeSummary() {
+      const grouped = categories.filter(c => c !== 'All').map(cat => ({
+        cat,
+        items: badges.filter(b => b.category === cat).map(b => b.code)
+      }));
+
+      homeBadgeSummary.innerHTML = grouped.map(g => {
+        const style = categoryStyles[g.cat];
+        return `
+          <button
+            type="button"
+            onclick="openTab('credentials'); setBadgeFilter('${g.cat}');"
+            class="text-left p-4 rounded-xl border ${style.bg} ${style.border} hover:shadow-md transition cursor-pointer flex items-start gap-3"
+          >
+            <div class="w-9 h-9 rounded-lg ${style.iconBg} flex items-center justify-center shrink-0">
+              ${style.icon}
+            </div>
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider ${style.text}">${g.cat}</div>
+              <div class="text-sm font-bold text-slate-900 mt-1 leading-snug">${g.items.join(', ')}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Initialize Badges UI
+    renderFilters();
+    renderBadges();
+    renderHomeBadgeSummary();
+  </script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+/* Self-contained readable presentation when the original Tailwind CDN is unavailable. */
+.no-tailwind *{box-sizing:border-box}
+.no-tailwind body{margin:0;font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.no-tailwind body>div{max-width:1152px;margin:auto;padding:24px}
+.no-tailwind header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.no-tailwind header nav{display:flex;gap:20px}
+.no-tailwind a{color:#0a66c2;text-decoration:none}
+.no-tailwind .hero-gradient{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;color:white;padding:32px;border-radius:24px}
+.no-tailwind .hero-gradient h1{font-size:clamp(30px,5vw,50px);line-height:1.1;margin:12px 0}
+.no-tailwind .hero-gradient aside{padding:20px;border-radius:20px;background:rgba(255,255,255,.1)}
+.no-tailwind .hero-gradient button,.no-tailwind .hero-gradient a{display:inline-block;color:white;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.5);background:transparent;margin:8px 4px 0 0}
+.no-tailwind .hero-gradient span{display:inline-block;margin:3px;line-height:1.4}
+.no-tailwind img{max-width:100%;height:auto;display:block;border-radius:16px}
+.no-tailwind #profilePhotoBox{max-width:260px;margin:0 auto 20px}
+.no-tailwind #tabs{margin:20px 0}
+.no-tailwind #tabs nav{display:flex;flex-wrap:wrap;gap:6px}
+.no-tailwind button{font:inherit;cursor:pointer}
+.no-tailwind .tab-btn{background:#fff;border:1px solid #dbe3ec;padding:10px 16px;border-radius:18px;color:#0f172a}
+.no-tailwind .tab-btn.active{background:#dbeafe;color:#084b8a}
+.no-tailwind article{border:1px solid #e2e8f0;background:white;border-radius:16px;margin:14px 0;padding:24px;min-width:0}
+.no-tailwind h2,.no-tailwind h3,.no-tailwind h4{line-height:1.3}
+.no-tailwind h2{font-size:26px}.no-tailwind h3{font-size:20px}.no-tailwind h4{font-size:17px}
+.no-tailwind .badge-card{padding:16px;background:#f1f5f9;border-radius:12px;border:1px solid #dbe3ec;margin:12px 0}
+.no-tailwind .badge-card svg{width:16px;height:16px}.no-tailwind svg{max-width:24px;max-height:24px}
+.no-tailwind footer{text-align:center;margin-top:36px;color:#64748b}
+.no-tailwind a:focus-visible,.no-tailwind button:focus-visible{outline:3px solid #22d3ee;outline-offset:3px}
+@media(max-width:760px){.no-tailwind .hero-gradient{grid-template-columns:1fr;padding:20px}.no-tailwind body>div{padding:16px}.no-tailwind article{padding:18px}}
