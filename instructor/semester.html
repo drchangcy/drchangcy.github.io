@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semester Controller | Dr. Chang CY</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="../assets/learning-guide.css">
+</head><body>
+<div class="site-shell"><nav class="site-nav" aria-label="Main navigation"><a class="brand" href="../index.html">Dr. Chang CY</a><div class="links"><a href="../courses/index.html">Courses &amp; Modules</a><span aria-current="page">Instructor settings</span></div></nav></div>
+<header class="hero"><div class="hero-inner"><div class="hero-tag"><span class="dot"></span>Instructor</div><h1>Semester controller</h1><p class="lead">Choose which courses are offered this semester. Save the new configuration to GitHub to apply it to every visitor.</p></div></header>
+<main class="directory">
+<div class="instructor-config">
+<section class="card">
+<h2>Choose active courses</h2>
+<label for="semester-name"><strong>Semester name</strong></label>
+<input type="text" id="semester-name" maxlength="100" placeholder="e.g. Winter 2027" disabled>
+<div class="instructor-actions">
+<button type="button" id="select-all" disabled>Enable all</button><button type="button" id="clear-all" disabled>Disable all</button>
+</div>
+<p id="selected-count" class="muted" role="status">Loading the current settings…</p>
+<div id="instructor-list" class="instructor-list"></div>
+</section>
+<section class="card">
+<h2>Save changes</h2>
+<p>1. Choose the semester and courses on the left.</p>
+<p>2. Copy the generated configuration.</p>
+<p>3. Open the GitHub editor, replace its entire contents and commit the changes to <code>main</code>.</p>
+<div class="instructor-actions">
+<button type="button" id="copy-settings" class="primary-button" disabled>Copy configuration</button>
+<a class="editor-link" href="https://github.com/drchangcy/drchangcy.github.io/edit/main/courses/semester.json" target="_blank" rel="noopener noreferrer">Open GitHub editor ↗</a>
+</div>
+<p class="muted" id="copy-status" role="status">You must commit through your GitHub account to apply changes.</p>
+<label for="config-preview"><strong>Configuration preview</strong></label>
+<textarea id="config-preview" readonly spellcheck="false" aria-label="Configuration preview"></textarea>
+<div class="callout callout-warn" style="margin-top:20px"><div class="ico">!</div><div><strong>Public website notice.</strong> Course availability controls page navigation only, not file permissions. Anyone with a direct URL can still access files in this public repository. Keep restricted resources, grades and student records in Brightspace or another authenticated service.</div></div>
+</section>
+</div>
+</main>
+<footer>Dr. Chang Chew Yoong · Personal teaching website</footer>
+<script defer src="../assets/semester-admin.js"></script>
+</body></html>
