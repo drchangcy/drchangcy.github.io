@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><style id="qw-theme">:root {
+  --color-bg: #faf9fc !important;
+  --color-text: #131920 !important;
+  --chat-column-base: 720px !important;
+  --chat-column-max: 720px !important;
+  --color-navbar-bg: #f9f9fb !important;
+  --color-navbar-fg: #131920 !important;
+  --color-navbar-divider: #0000001f !important;
+  --color-leftnav-bg: #fff !important;
+  --color-bg-chat-view: #f9f9fb !important;
+  --color-bg-secondary: #fff !important;
+  --color-bg-tertiary: #f9fafb !important;
+  --color-bg-hover: #f3f4f6 !important;
+  --color-surface: #f9fafb !important;
+  --color-surface-hover: #f3f4f6 !important;
+  --color-surface-active: #e5e7eb !important;
+  --color-border: #0000001f !important;
+  --color-border-light: #0000000f !important;
+  --color-border-strong: #d1d5db !important;
+  --background-toggle-off-default: #fff0 !important;
+  --color-primary: #4200db !important;
+  --color-primary-dark: #35009e !important;
+  --color-primary-light: #8575ff !important;
+  --color-primary-bg: #e8e6ff !important;
+  --color-primary-hover-border: #35009e !important;
+  --color-nav-icon-active: #4200db !important;
+  --color-nav-hover-border: #4200db !important;
+  --color-primary-alpha-3: color-mix(in srgb, #4200db 3%, transparent) !important;
+  --color-primary-alpha-5: color-mix(in srgb, #4200db 5%, transparent) !important;
+  --color-primary-alpha-8: color-mix(in srgb, #4200db 8%, transparent) !important;
+  --color-primary-alpha-12: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-alpha-15: color-mix(in srgb, #4200db 15%, transparent) !important;
+  --color-primary-alpha-20: color-mix(in srgb, #4200db 20%, transparent) !important;
+  --color-primary-alpha-25: color-mix(in srgb, #4200db 25%, transparent) !important;
+  --color-primary-alpha-30: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-primary-alpha-40: color-mix(in srgb, #4200db 40%, transparent) !important;
+  --color-primary-alpha-50: color-mix(in srgb, #4200db 50%, transparent) !important;
+  --color-primary-alpha-60: color-mix(in srgb, #4200db 60%, transparent) !important;
+  --color-primary-subtle: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-primary-border: color-mix(in srgb, #4200db 30%, transparent) !important;
+  --color-focus-ring: #4200db !important;
+  --color-sidebar-hover: color-mix(in srgb, #4200db 12%, transparent) !important;
+  --color-sidebar-hover-solid: color-mix(in srgb, #4200db 12%, #faf9fc) !important;
+  --block-selection-outline-offset: 2px !important;
+  --color-accent: #4200db !important;
+  --color-accent-foreground: #4200db !important;
+  --color-accent-dark: #35009e !important;
+  --color-accent-light: #e8e6ff !important;
+  --color-accent-inverse: #fff !important;
+  --color-link: #4200db !important;
+  --color-brand-ai-gradient-start: #6842ff !important;
+  --color-brand-ai-gradient-mid: #d600ba !important;
+  --color-brand-ai-gradient-end: #ff4b14 !important;
+  --color-brand-kiro: #9147ff !important;
+  --color-primary-gradient-end: #e8e6ff !important;
+  --color-primary-bg-solid: #e8e6ff !important;
+  --color-user-bubble: #f3f3f7 !important;
+  --color-user-bubble-text: #131920 !important;
+  --color-text-secondary: #5e5e5e !important;
+  --color-text-tertiary: #656871 !important;
+  --color-text-muted: #656871 !important;
+  --color-text-on-primary: #fff !important;
+  --color-success: #00802f !important;
+  --color-success-dark: #00471e !important;
+  --color-success-light: #d9ffd6 !important;
+  --color-success-hover: #005c26 !important;
+  --color-success-bg: #e6f5eb !important;
+  --color-success-border: #b3d9bf !important;
+  --color-success-foreground: #00802f !important;
+  --color-success-dark-foreground: #00471e !important;
+  --color-success-text: #00471e !important;
+  --color-error: #db0000 !important;
+  --color-error-dark: #700000 !important;
+  --color-error-light: #ffe0e0 !important;
+  --color-error-hover: #ffe0e0 !important;
+  --color-error-bg: #fceaea !important;
+  --color-error-border: #f2cccc !important;
+  --color-error-active-border: #db0000 !important;
+  --color-error-foreground: #db0000 !important;
+  --color-error-dark-foreground: #700000 !important;
+  --color-error-inverse: #fff !important;
+  --color-error-text: #700000 !important;
+  --color-warning: #f2b100 !important;
+  --color-warning-dark: #573a00 !important;
+  --color-warning-light: #fffbbd !important;
+  --color-warning-hover: #db9200 !important;
+  --color-warning-bg: #fef7e6 !important;
+  --color-warning-border: #f9dfa3 !important;
+  --color-warning-foreground: #f2b100 !important;
+  --color-warning-dark-foreground: #573a00 !important;
+  --color-warning-inverse: #573a00 !important;
+  --color-surface-warning: #fffbbd !important;
+  --color-text-warning: #573a00 !important;
+  --color-info: #006ce0 !important;
+  --color-info-dark: #002a66 !important;
+  --color-info-light: #d1f1ff !important;
+  --color-info-hover: #003b8f !important;
+  --color-info-bg: #ebf3fc !important;
+  --color-info-border: #b3d1f0 !important;
+  --color-info-foreground: #006ce0 !important;
+  --color-info-dark-foreground: #002a66 !important;
+  --color-info-inverse: #fff !important;
+  --color-overlay: #00000080 !important;
+  --color-shadow: #00000014 !important;
+  --color-hover: #0000000d !important;
+  --color-tooltip-bg: #000000d9 !important;
+  --color-tooltip-text: #fff !important;
+  --color-voice-purple: #8575ff !important;
+  --color-voice-purple-dark: #4200db !important;
+  --color-voice-purple-light: #8575ff !important;
+  --color-voice-red: #db0000 !important;
+  --color-voice-red-dark: #700000 !important;
+  --color-voice-amber: #f2b100 !important;
+  --color-voice-purple-glow: #4200db66 !important;
+  --color-voice-red-glow: #db000066 !important;
+  --font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  --font-mono: "SF Mono", "Monaco", "Menlo", "Consolas", monospace !important;
+  --text-2xs: .5625rem !important;
+  --text-xs: .625rem !important;
+  --text-sm: .6875rem !important;
+  --text-base: .75rem !important;
+  --text-md: .8125rem !important;
+  --text-lg: .875rem !important;
+  --text-xl: 1rem !important;
+  --text-2xl: 1.125rem !important;
+  --text-3xl: 1.25rem !important;
+  --text-4xl: 1.5rem !important;
+  --text-5xl: 2rem !important;
+  --spacing-1: calc(.25rem * 1) !important;
+  --spacing-1-5: calc(.25rem * 1.5) !important;
+  --spacing-2: calc(.25rem * 2) !important;
+  --spacing-3: calc(.25rem * 3) !important;
+  --spacing-4: calc(.25rem * 4) !important;
+  --spacing-5: calc(.25rem * 5) !important;
+  --spacing-6: calc(.25rem * 6) !important;
+  --spacing-7: calc(.25rem * 7) !important;
+  --spacing-8: calc(.25rem * 8) !important;
+  --spacing-9: calc(.25rem * 9) !important;
+  --spacing-10: calc(.25rem * 10) !important;
+  --border-radius-rounded-lg: 8px !important;
+  --radius-sm: 6px !important;
+  --radius-md: 10px !important;
+  --radius-card: 12px !important;
+  --radius-lg: 16px !important;
+  --radius-pill: 8px !important;
+  --shadow-sm: 0 1px 2px #0000000d !important;
+  --shadow-md: 0 4px 12px #00000014 !important;
+  --shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --color-success-bg-solid: #d9ffd6 !important;
+  --color-error-bg-solid: #ffe0e0 !important;
+  --color-error-border-solid: #ffe0e0 !important;
+  --color-warning-bg-solid: #fffbbd !important;
+  --color-warning-text: #573a00 !important;
+  --color-info-bg-solid: #d1f1ff !important;
+  --color-info-bg-solid-alt: #d1f1ff !important;
+  --color-info-text: #002a66 !important;
+  --color-info-text-alt: #002a66 !important;
+  --color-emerald: #10b981 !important;
+  --color-teal: #4ecdc4 !important;
+  --color-code-bg: #f3f3f7 !important;
+  --color-code-header-bg: #f1f3f5 !important;
+  --color-code-text: #24292e !important;
+  --color-code-border: #e1e4e8 !important;
+  --color-code-muted: #6a737d !important;
+  --color-inline-code-bg: #f3f3f7 !important;
+  --color-inline-code-text: #24292e !important;
+  --color-inline-code-border: #e1e4e8 !important;
+  --color-scrollbar-thumb: #d1d5db !important;
+  --color-scrollbar-track: transparent !important;
+  --qs-data-cat-01: #4338ca !important;
+  --qs-data-cat-02: #d97706 !important;
+  --qs-data-cat-03: #0891b2 !important;
+  --qs-data-cat-04: #8b5cf6 !important;
+  --qs-data-cat-05: #15803d !important;
+  --qs-data-cat-06: #0c4a6e !important;
+  --qs-data-cat-07: #d946ef !important;
+  --qs-data-cat-08: #65a30d !important;
+  --qs-data-cat-09: #1d4ed8 !important;
+  --qs-data-cat-10: #831843 !important;
+  --qs-data-cat-11: #c2410c !important;
+  --qs-data-cat-12: #115e59 !important;
+  --qs-data-cat-other: #737373 !important;
+  --qs-content: #fff !important;
+  --qs-main: #f9f9fb !important;
+  --qs-primary-foreground: #131920 !important;
+  --qs-secondary-foreground: #656871 !important;
+  --qs-tertiary-foreground: #656871 !important;
+  --qs-placeholder-foreground: #656871 !important;
+  --qs-divider: #dedee3 !important;
+  --qs-default-border: #8c8c94 !important;
+  --qs-neutral-soft: #b4b4bb !important;
+  --qs-neutral-gray-50: #f9fafb !important;
+  --qs-tertiary-background: #f9fafb !important;
+  --qs-action-hover: #f3f3f7 !important;
+  --qs-primary-default: #4200db !important;
+  --qs-primary-dark: #35009e !important;
+  --qs-primary-medium: #8575ff !important;
+  --qs-primary-light: #e8e6ff !important;
+  --qs-primary-inverse: #fff !important;
+  --qs-success-default: #00802f !important;
+  --qs-success-dark: #00471e !important;
+  --qs-success-light: #d9ffd6 !important;
+  --qs-error-default: #db0000 !important;
+  --qs-error-dark: #700000 !important;
+  --qs-warning-default: #f2b100 !important;
+  --qs-warning-dark: #573a00 !important;
+  --qs-warning-light: #fffbbd !important;
+  --qs-info-default: #006ce0 !important;
+  --qs-info-dark: #002a66 !important;
+  --safe-top: 0px !important;
+  --safe-bottom: 0px !important;
+  --safe-left: 0px !important;
+  --safe-right: 0px !important;
+  --qs-action-active: #e8e6ff !important;
+  --qs-action-active-hover: #b2a8ff !important;
+  --qs-action-disabled: #f3f3f7 !important;
+  --qs-active-border: #4200db !important;
+  --qs-application-navbar: #4200db !important;
+  --qs-application-navbar-dark: #35009e !important;
+  --qs-application-navbar-foreground: #fff !important;
+  --qs-application-navbar-light: #e8e6ff !important;
+  --qs-automation-dark: #660052 !important;
+  --qs-automation-default: #d600ba !important;
+  --qs-automation-light: #ffe0fb !important;
+  --qs-automation-medium: #b3008f !important;
+  --qs-automation-soft: #ff94f1 !important;
+  --qs-avatar-blue-bg: #d1f1ff !important;
+  --qs-avatar-blue-fg: #002a66 !important;
+  --qs-avatar-fuchsia-bg: #fce6ff !important;
+  --qs-avatar-fuchsia-fg: #590066 !important;
+  --qs-avatar-green-bg: #d9ffd6 !important;
+  --qs-avatar-green-fg: #00471e !important;
+  --qs-avatar-neutral-bg: #dedee3 !important;
+  --qs-avatar-neutral-fg: #131920 !important;
+  --qs-avatar-orange-bg: #ffe0d6 !important;
+  --qs-avatar-orange-fg: #661800 !important;
+  --qs-avatar-pink-bg: #ffe0fb !important;
+  --qs-avatar-pink-fg: #660052 !important;
+  --qs-avatar-primary-bg: #e8e6ff !important;
+  --qs-avatar-primary-fg: #35009e !important;
+  --qs-avatar-red-bg: #ffe0e0 !important;
+  --qs-avatar-red-fg: #700000 !important;
+  --qs-avatar-violet-bg: #f2e5ff !important;
+  --qs-avatar-violet-fg: #45008a !important;
+  --qs-avatar-yellow-bg: #fffbbd !important;
+  --qs-avatar-yellow-fg: #573a00 !important;
+  --qs-blue-100: #e2ebff !important;
+  --qs-blue-1000: #060d27 !important;
+  --qs-blue-200: #c2d5ff !important;
+  --qs-blue-300: #9fbdff !important;
+  --qs-blue-400: #7ea0fc !important;
+  --qs-blue-50: #fafbff !important;
+  --qs-blue-500: #517df6 !important;
+  --qs-blue-600: #2d5fe8 !important;
+  --qs-blue-700: #1d3cb9 !important;
+  --qs-blue-800: #162c85 !important;
+  --qs-blue-900: #102165 !important;
+  --qs-blue-950: #0b1746 !important;
+  --qs-brand: #fff !important;
+  --qs-brand-foreground: #131920 !important;
+  --qs-brand-navbar: #131920 !important;
+  --qs-brand-navbar-dark: #000 !important;
+  --qs-brand-navbar-foreground: #fff !important;
+  --qs-brand-navbar-light: #dedee3 !important;
+  --qs-coachmark: #006ce0 !important;
+  --qs-connection-dark: #661800 !important;
+  --qs-connection-default: #db3300 !important;
+  --qs-connection-light: #ffe0d6 !important;
+  --qs-connection-soft: #ff997a !important;
+  --qs-content-inverse: #333843 !important;
+  --qs-content-inverse-active: #131920 !important;
+  --qs-contrast-foreground: #131920 !important;
+  --qs-control-selected-bg: #4200db !important;
+  --qs-control-selected-hover-bg: #35009e !important;
+  --qs-darkpurple1-100: #eee1ef !important;
+  --qs-darkpurple1-1000: #130b14 !important;
+  --qs-darkpurple1-200: #dcc0dd !important;
+  --qs-darkpurple1-300: #c99ecc !important;
+  --qs-darkpurple1-400: #b57ab8 !important;
+  --qs-darkpurple1-50: #f8f2f8 !important;
+  --qs-darkpurple1-500: #97529b !important;
+  --qs-darkpurple1-600: #754078 !important;
+  --qs-darkpurple1-700: #542e57 !important;
+  --qs-darkpurple1-800: #472749 !important;
+  --qs-darkpurple1-900: #341c35 !important;
+  --qs-darkpurple1-950: #241325 !important;
+  --qs-darkpurple2-100: #f1e3fc !important;
+  --qs-darkpurple2-1000: #1b042f !important;
+  --qs-darkpurple2-200: #e7d0fb !important;
+  --qs-darkpurple2-300: #d6b0f8 !important;
+  --qs-darkpurple2-400: #be81f3 !important;
+  --qs-darkpurple2-50: #f8f1fe !important;
+  --qs-darkpurple2-500: #a652ef !important;
+  --qs-darkpurple2-600: #8e24eb !important;
+  --qs-darkpurple2-700: #7413c9 !important;
+  --qs-darkpurple2-800: #580e98 !important;
+  --qs-darkpurple2-900: #36095d !important;
+  --qs-darkpurple2-950: #260642 !important;
+  --qs-data-categorical-01: #4338ca !important;
+  --qs-data-categorical-02: #d97706 !important;
+  --qs-data-categorical-03: #0891b2 !important;
+  --qs-data-categorical-04: #8b5cf6 !important;
+  --qs-data-categorical-05: #15803d !important;
+  --qs-data-categorical-06: #0c4a6e !important;
+  --qs-data-categorical-07: #d946ef !important;
+  --qs-data-categorical-08: #65a30d !important;
+  --qs-data-categorical-09: #1d4ed8 !important;
+  --qs-data-categorical-10: #831843 !important;
+  --qs-data-categorical-11: #c2410c !important;
+  --qs-data-categorical-12: #115e59 !important;
+  --qs-data-categorical-other: #737373 !important;
+  --qs-data-divergent-negative: #ea580c !important;
+  --qs-data-divergent-positive: #4f46e5 !important;
+  --qs-data-divergent-red-green-negative: #dc2626 !important;
+  --qs-data-divergent-red-green-positive: #16a34a !important;
+  --qs-data-missing: #d4d4d4 !important;
+  --qs-data-sentiment-neutral: #737373 !important;
+  --qs-data-sentiment-warning: #9e6900 !important;
+  --qs-data-sequential-duochromatic-high: #1e1b4b !important;
+  --qs-data-sequential-duochromatic-low: #8b5cf6 !important;
+  --qs-data-sequential-monochromatic-high: #4f46e5 !important;
+  --qs-default-badge: #b4b4bb !important;
+  --qs-default-badge-dot: #656871 !important;
+  --qs-dimension: #4200db !important;
+  --qs-dimension-experimental: #4200db !important;
+  --qs-dimension-experimental-foreground: #4200db !important;
+  --qs-dimension-foreground: #fff !important;
+  --qs-disabled: #8c8c94 !important;
+  --qs-disabled-border: #dedee3 !important;
+  --qs-disabled-foreground: #b4b4bb !important;
+  --qs-divider-light: #f3f3f7 !important;
+  --qs-error-active-border: #db0000 !important;
+  --qs-error-border: #ffe0e0 !important;
+  --qs-error-foreground: #db0000 !important;
+  --qs-error-inverse: #fff !important;
+  --qs-error-light: #ffe0e0 !important;
+  --qs-error-medium: #900 !important;
+  --qs-error-soft: #ff9e9e !important;
+  --qs-focus-offset: 1px !important;
+  --qs-font-base-letter-spacing: .15px !important;
+  --qs-font-display: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-family: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-font-sans: "Amazon Ember", "Helvetica Neue", "Segoe UI", Helvetica, Arial, sans-serif !important;
+  --qs-gradient-automation-light-stop: #ffe0fb !important;
+  --qs-gradient-automation-medium-stop: #b3008f !important;
+  --qs-gradient-automation-stop: #d600ba !important;
+  --qs-gradient-connection-light-stop: #ffe0d6 !important;
+  --qs-gradient-connection-stop: #db3300 !important;
+  --qs-gradient-insight-light-stop: #fce6ff !important;
+  --qs-gradient-insight-stop: #a000b8 !important;
+  --qs-gradient-visualization-light-stop: #f2e5ff !important;
+  --qs-gradient-visualization-stop: #7300e5 !important;
+  --qs-green-100: #ccffd8 !important;
+  --qs-green-1000: #001409 !important;
+  --qs-green-200: #a9efba !important;
+  --qs-green-300: #84d39a !important;
+  --qs-green-400: #71c68c !important;
+  --qs-green-50: #f0fff3 !important;
+  --qs-green-500: #5bbe7a !important;
+  --qs-green-600: #3c955a !important;
+  --qs-green-700: #227340 !important;
+  --qs-green-800: #00441f !important;
+  --qs-green-900: #003317 !important;
+  --qs-green-950: #002410 !important;
+  --qs-grid-gap: 16px !important;
+  --qs-grid-gap-xl: 24px !important;
+  --qs-hero-banner-button-hover: color-mix(in srgb, #fff, transparent 60%) !important;
+  --qs-hover-border: #333843 !important;
+  --qs-info-inverse: #fff !important;
+  --qs-info-light: #d1f1ff !important;
+  --qs-info-medium: #003b8f !important;
+  --qs-info-soft: #75cfff !important;
+  --qs-insight-dark: #590066 !important;
+  --qs-insight-default: #a000b8 !important;
+  --qs-insight-light: #fce6ff !important;
+  --qs-insight-soft: #f299ff !important;
+  --qs-main-foreground: #131920 !important;
+  --qs-main-secondary-foreground: #656871 !important;
+  --qs-measure: #00802f !important;
+  --qs-measure-experimental: #f2b100 !important;
+  --qs-measure-experimental-foreground: #f2b100 !important;
+  --qs-measure-foreground: #fff !important;
+  --qs-neutral-0: #fff !important;
+  --qs-neutral-100: #f5f3ef !important;
+  --qs-neutral-1000: #0b0a0a !important;
+  --qs-neutral-200: #ece9e4 !important;
+  --qs-neutral-300: #e2dfda !important;
+  --qs-neutral-400: #cdc9c1 !important;
+  --qs-neutral-50: #faf9f7 !important;
+  --qs-neutral-500: #adaaa3 !important;
+  --qs-neutral-600: #94918b !important;
+  --qs-neutral-700: #7d7a73 !important;
+  --qs-neutral-800: #5e5b56 !important;
+  --qs-neutral-900: #302f2c !important;
+  --qs-neutral-950: #151310 !important;
+  --qs-neutral-black: #000 !important;
+  --qs-neutral-dark: #333843 !important;
+  --qs-neutral-deep: #656871 !important;
+  --qs-neutral-default: #dedee3 !important;
+  --qs-neutral-light: #f3f3f7 !important;
+  --qs-neutral-lightest: #f9f9fb !important;
+  --qs-neutral-medium: #8c8c94 !important;
+  --qs-neutral-strong: #131920 !important;
+  --qs-neutral-white: #fff !important;
+  --qs-overlay: color-mix(in srgb, #131920, transparent 50%) !important;
+  --qs-popover-border: transparent !important;
+  --qs-primary-inverse-foreground: #fff !important;
+  --qs-primary-soft: #b2a8ff !important;
+  --qs-progress-active: #4200db !important;
+  --qs-red-100: #ffe4e1 !important;
+  --qs-red-1000: #240004 !important;
+  --qs-red-200: #ffc7c2 !important;
+  --qs-red-300: #ffa099 !important;
+  --qs-red-400: #eb6560 !important;
+  --qs-red-50: #fff6f5 !important;
+  --qs-red-500: #c33c38 !important;
+  --qs-red-600: #aa2b2b !important;
+  --qs-red-700: #8a0f0f !important;
+  --qs-red-800: #6e000d !important;
+  --qs-red-900: #57000a !important;
+  --qs-red-950: #3d0007 !important;
+  --qs-secondary: #dedee3 !important;
+  --qs-secondary-dark: #b4b4bb !important;
+  --qs-secondary-light: #f3f3f7 !important;
+  --qs-shadow: #00000029 !important;
+  --qs-shadow-lg: 0 4px 16px 4px #00000029, 0 2px 6px 1px #00000029 !important;
+  --qs-shadow-md: 0 0 2px 0 #00000029, 0 2px 8px 1px #00000029 !important;
+  --qs-shadow-pin-left: inset -4px 0 4px -4px #00000029 !important;
+  --qs-shadow-pin-right: inset 4px 0 4px -4px #00000029 !important;
+  --qs-shadow-sm: 0 0 2px 0 #00000029, 0 0 4px 0 #00000029 !important;
+  --qs-shadow-xl: 0 4px 8px 2px #00000029, 0 6px 20px 4px #00000029 !important;
+  --qs-spice: #ff9800 !important;
+  --qs-success-inverse: #fff !important;
+  --qs-success-medium: #005c26 !important;
+  --qs-success-soft: #aeffa8 !important;
+  --qs-tag-default: #dedee3 !important;
+  --qs-tag-soft-border: #b4b4bb !important;
+  --qs-toggle-tile-lg: calc(.25rem * 15) !important;
+  --qs-toggle-tile-md: calc(.25rem * 12) !important;
+  --qs-toggle-tile-sm: calc(.25rem * 8) !important;
+  --qs-transparent: transparent !important;
+  --qs-visualization-dark: #45008a !important;
+  --qs-visualization-default: #7300e5 !important;
+  --qs-visualization-light: #f2e5ff !important;
+  --qs-visualization-soft: #d4a8ff !important;
+  --qs-warning-experimental: #f2b100 !important;
+  --qs-warning-experimental-light: #fffbbd !important;
+  --qs-warning-experimental-light-foreground: #fffbbd !important;
+  --qs-warning-inverse: #573a00 !important;
+  --qs-warning-medium: #8a5a00 !important;
+  --qs-warning-soft: #ffed4d !important;
+  --qs-width-modal-lg: 1136px !important;
+  --qs-width-modal-md: 600px !important;
+  --qs-width-modal-sm: 384px !important;
+  --qs-yellow-100: #fff5cf !important;
+  --qs-yellow-1000: #1f1100 !important;
+  --qs-yellow-200: #ffe79e !important;
+  --qs-yellow-300: #fbd86f !important;
+  --qs-yellow-400: #facb3d !important;
+  --qs-yellow-50: #fffcf0 !important;
+  --qs-yellow-500: #e2ac36 !important;
+  --qs-yellow-600: #ca8d2b !important;
+  --qs-yellow-700: #9d672f !important;
+  --qs-yellow-800: #7a4c19 !important;
+  --qs-yellow-900: #522e00 !important;
+  --qs-yellow-950: #381f00 !important;
+  --qs-duration-reorder: .125s !important;
+  --qs-ease-reorder: ease-in-out !important;
+  --z-subtask-modal: 10000 !important;
+  --z-above-subtask-modal: 10001 !important;
+}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Machine Learning, from the Ground Up · Module 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  /* Theme: Indigo Porcelain */
+  --ink:#16244a; --ink-rgb:22,36,74;
+  --paper:#f2efe6; --paper-rgb:242,239,230;
+  --paper-tint:#e7e2d3; --ink-tint:#22335f;
+  --serif:"Playfair Display","Noto Serif",Georgia,serif;
+  --sans:"Inter","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",Consolas,monospace;
+  --pad-x:6vw; --pad-top:9vh;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;opacity:.07;transition:opacity .9s ease}
+body.on-hero #bg{opacity:1}
+body.on-dark{background:var(--ink)}
+.deck{position:fixed;inset:0;z-index:1}
+
+/* ---------- slide shell ---------- */
+.slide{position:absolute;inset:0;padding:var(--pad-top) var(--pad-x) 10vh;display:flex;flex-direction:column;
+  transform:translateX(100%);opacity:0;transition:transform .8s cubic-bezier(.7,0,.2,1),opacity .6s ease;pointer-events:none}
+.slide.past{transform:translateX(-100%)}
+.slide.active{transform:none;opacity:1;pointer-events:auto}
+.slide.light{background:var(--paper);color:var(--ink)}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide.hero.light{background:rgba(var(--paper-rgb),.25)}
+.slide.hero.dark{background:rgba(var(--ink-rgb),.35)}
+.chrome{position:absolute;top:3.6vh;left:var(--pad-x);right:var(--pad-x);display:flex;justify-content:space-between;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.foot{position:absolute;bottom:3.6vh;left:var(--pad-x);right:var(--pad-x);display:flex;justify-content:space-between;align-items:center;
+  font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+.foot .rule-s{flex:1;height:1px;background:currentColor;opacity:.35;margin:0 2vw}
+
+/* ---------- type ---------- */
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.2em;text-transform:uppercase;opacity:.7;margin-bottom:2.4vh}
+.h-hero{font-family:var(--serif);font-weight:400;font-size:min(7vw,13vh);line-height:1.02;letter-spacing:-.01em}
+.h-hero em,.h-xl em,.h-md em,.quote em{font-style:italic;font-weight:400}
+.h-xl{font-family:var(--serif);font-weight:400;font-size:min(4.4vw,8.4vh);line-height:1.06;letter-spacing:-.005em}
+.h-md{font-family:var(--serif);font-weight:400;font-size:min(2.6vw,5vh);line-height:1.15}
+.h-sm{font-family:var(--serif);font-weight:500;font-size:min(1.7vw,3.3vh);line-height:1.2}
+.lead{font-size:min(1.45vw,2.8vh);line-height:1.5;font-weight:300;max-width:52em}
+.body{font-size:min(1.08vw,2.15vh);line-height:1.55;font-weight:400;opacity:.85}
+.meta{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.quote{font-family:var(--serif);font-size:min(4.8vw,9vh);line-height:1.08;font-weight:400}
+.nb{font-family:var(--serif);font-weight:400;line-height:.9}
+.rule{height:1px;background:currentColor;opacity:.25;margin:3vh 0}
+.vrule{width:1px;background:currentColor;opacity:.25;align-self:stretch}
+.muted{opacity:.6}
+
+/* ---------- grids ---------- */
+.fill{flex:1;display:flex;flex-direction:column;justify-content:center}
+.grid-2-7-5{display:grid;grid-template-columns:7fr 5fr;gap:5vw;align-items:start}
+.grid-2-5-7{display:grid;grid-template-columns:5fr 7fr;gap:5vw;align-items:start}
+.grid-2{display:grid;grid-template-columns:1fr auto 1fr;gap:4vw;align-items:start}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4vw;align-items:start}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6vw;align-items:start}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:1.8vw;align-items:start}
+.col{border-top:1px solid currentColor;padding-top:2.2vh}
+.col .idx{font-family:var(--mono);font-size:12px;letter-spacing:.16em;opacity:.6;margin-bottom:1.4vh;display:flex;align-items:center;gap:.6em}
+.col .h-sm{margin-bottom:1.2vh}
+.col ul{list-style:none}
+.col li{font-size:min(1.05vw,2.1vh);line-height:1.5;padding:.45vh 0;border-bottom:1px solid rgba(127,127,127,.18)}
+.ex{margin-top:2vh;font-family:var(--mono);font-size:13px;letter-spacing:.04em;opacity:.8;line-height:1.6}
+.ex b{font-weight:500}
+i[data-lucide],svg.lucide{width:18px;height:18px;stroke-width:1.5}
+
+/* nested AI boxes */
+.nest{position:relative;aspect-ratio:4/3;width:100%;max-height:60vh;border:1px solid rgba(var(--paper-rgb),.55);padding:4%}
+.nest .lv{position:absolute;font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;top:3%;left:3%}
+.nest .in1{position:absolute;left:14%;top:18%;right:4%;bottom:4%;border:1px solid rgba(var(--paper-rgb),.55);background:rgba(var(--paper-rgb),.05)}
+.nest .in2{position:absolute;left:24%;top:24%;right:5%;bottom:5%;border:1px solid rgba(var(--paper-rgb),.7);background:rgba(var(--paper-rgb),.09)}
+.nest .lab{position:absolute;top:5%;left:4%;font-family:var(--serif);font-size:min(1.9vw,3.6vh)}
+.nest .lab2{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;display:block;margin-top:.6vh}
+.defs .d{padding:1.6vh 0;border-bottom:1px solid rgba(var(--paper-rgb),.2)}
+.defs .d:first-child{border-top:1px solid rgba(var(--paper-rgb),.2)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border-top:1px solid currentColor;border-bottom:1px solid currentColor}
+.pipe .st{padding:2.4vh 1vw 2.6vh;border-right:1px solid rgba(var(--paper-rgb),.25);position:relative;min-height:22vh}
+.pipe .st:last-child{border-right:none}
+.pipe .st .n{font-family:var(--mono);font-size:12px;letter-spacing:.14em;opacity:.6}
+.pipe .st .t{font-family:var(--serif);font-size:min(1.45vw,2.8vh);line-height:1.2;margin:1.2vh 0 .8vh}
+.pipe .st .s{font-size:min(.95vw,1.9vh);line-height:1.45;opacity:.75}
+.pipe .st.gate{background:rgba(var(--paper-rgb),.08)}
+.loops{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:3.6vh}
+.loops .lp{font-size:min(1vw,2vh);line-height:1.5}
+.loops .lp .meta{display:flex;gap:.5em;align-items:center;margin-bottom:.8vh;opacity:.8}
+
+/* steps (fraud) */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.chain .c{padding:0 2vw 0 0;margin-right:2vw;border-right:1px solid rgba(var(--paper-rgb),.22)}
+.chain .c:last-child{border-right:none;margin-right:0}
+.chain .c .meta{margin-bottom:1.6vh;display:flex;gap:.5em;align-items:center}
+.chain .c .h-sm{margin-bottom:1.4vh}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:min(1.02vw,2.05vh)}
+.tbl th{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:1.2vh .8vw;border-bottom:1px solid currentColor}
+.tbl td{padding:1.3vh .8vw;border-bottom:1px solid rgba(var(--ink-rgb),.15)}
+.tbl .lbl{background:rgba(var(--ink-rgb),.07);font-weight:500}
+.tbl th.lbl{background:var(--ink);color:var(--paper)}
+.tag-row{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:1vh;opacity:.7}
+
+/* stats */
+.stat .nb{font-size:min(11vw,22vh)}
+.stat .nb small{font-size:.4em;font-style:italic}
+.split-bar{display:grid;grid-template-columns:8fr 1fr 1fr;height:1.4vh;margin:5vh 0 4vh;gap:3px}
+.split-bar span{background:var(--ink)}
+.split-bar span:nth-child(2){opacity:.55}.split-bar span:nth-child(3){opacity:.3}
+
+/* metric flow */
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:2vw}
+.flow .box{border:1px solid rgba(var(--paper-rgb),.5);padding:3.4vh 2vw}
+.flow .box.mid{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.flow .arr{display:flex;align-items:center;opacity:.7}
+.flow .arr svg{width:2.4vw;height:2.4vw}
+.callout{border-left:2px solid currentColor;padding:.4vh 0 .4vh 1.6vw;font-family:var(--serif);font-style:italic;font-size:min(1.6vw,3.1vh);line-height:1.4}
+.callout-src{display:block;font-family:var(--mono);font-style:normal;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.6;margin-top:1.2vh}
+.takes .tk{display:grid;grid-template-columns:5vw 1fr;align-items:baseline;padding:1.7vh 0;border-bottom:1px solid rgba(var(--ink-rgb),.18)}
+.takes .tk:first-child{border-top:1px solid rgba(var(--ink-rgb),.18)}
+.takes .tk .nb{font-size:min(2.6vw,5vh);font-style:italic;opacity:.6}
+.takes .tk .h-sm{font-weight:400}
+
+/* ---------- entrance animation ---------- */
+[data-anim]{opacity:0;transform:translateY(18px)}
+.slide.active [data-anim]{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{opacity:1;transform:none}}
+body.low-power [data-anim],body.preview [data-anim],.thumb [data-anim]{opacity:1!important;transform:none!important;animation:none!important}
+body.preview .slide{transition:none}
+
+/* ---------- UI: hint, overview ---------- */
+.hint{position:fixed;right:1.6vw;bottom:1.4vh;z-index:5;font-family:var(--mono);font-size:11px;letter-spacing:.1em;opacity:.0;transition:opacity .3s;color:#888;pointer-events:none}
+body:hover .hint{opacity:.55}
+body.preview .hint,body.audience .hint,body.preview .chrome-ui{display:none}
+.progress{position:fixed;left:0;bottom:0;height:2px;background:currentColor;z-index:5;transition:width .6s ease;opacity:.4}
+body.preview .progress{display:none}
+#overview{position:fixed;inset:0;z-index:50;background:rgba(var(--ink-rgb),.96);overflow:auto;padding:6vh 4vw;display:none}
+#overview.open{display:block}
+#overview .og{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw}
+.thumb{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;cursor:pointer;outline:1px solid rgba(var(--paper-rgb),.25)}
+.thumb:hover,.thumb.cur{outline:2px solid var(--paper)}
+.thumb .ti{position:absolute;left:0;top:0;width:100vw;height:100vh;transform-origin:0 0;pointer-events:none}
+.thumb .ti .slide{transform:none!important;opacity:1!important;transition:none}
+.thumb .tn{position:absolute;left:8px;bottom:6px;font-family:var(--mono);font-size:11px;color:var(--paper);background:rgba(var(--ink-rgb),.8);padding:2px 6px;z-index:3}
+
+/* audience overlays */
+#screen{position:fixed;inset:0;z-index:60;display:none}
+#screen.black{display:block;background:#000}#screen.white{display:block;background:#fff}
+#laser{position:fixed;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#ff2a2a;box-shadow:0 0 18px 6px rgba(255,40,40,.55);z-index:70;display:none;pointer-events:none}
+#ink{position:fixed;inset:0;z-index:69;pointer-events:none}
+
+/* ---------- presenter ---------- */
+#presenter{position:fixed;inset:0;z-index:80;background:#0f1630;color:#e9e6dc;display:none;font-family:var(--sans);padding:2vh 1.6vw;
+  grid-template-columns:62fr 38fr;grid-template-rows:auto 1fr auto;gap:1.4vh 1.4vw}
+#presenter.open{display:grid}
+#presenter .p-top{grid-column:1/3;display:flex;align-items:center;gap:1.4vw;font-family:var(--mono);font-size:12px;letter-spacing:.08em}
+#presenter .p-top .ttl{flex:1;opacity:.8;text-transform:uppercase}
+.p-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#c44;margin-right:.5em}
+.p-dot.ok{background:#4c8}
+.p-cur{position:relative;background:#000;aspect-ratio:16/9;width:100%;align-self:start}
+.p-cur iframe,.p-next iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.p-cur .pad{position:absolute;inset:0;z-index:2;cursor:default}
+.p-cur.laser .pad{cursor:crosshair}
+.p-side{display:flex;flex-direction:column;gap:1.4vh;min-height:0}
+.p-next{position:relative;aspect-ratio:16/9;width:100%;background:#000;opacity:.85}
+.p-lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-bottom:.6vh}
+.p-timer{display:flex;align-items:baseline;gap:1vw;font-family:var(--mono)}
+.p-timer .big{font-size:34px;letter-spacing:.02em}
+.p-timer .sm{font-size:12px;opacity:.7}
+.p-notes{flex:1;overflow:auto;background:rgba(255,255,255,.04);padding:1.4vh 1vw;min-height:0}
+.p-notes .sec{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.p-notes .pur{font-family:var(--serif);font-style:italic;font-size:17px;margin:.8vh 0 1.2vh;opacity:.9}
+.p-notes textarea{width:100%;min-height:22vh;background:transparent;border:1px dashed rgba(255,255,255,.18);color:#e9e6dc;font:15px/1.6 var(--sans);padding:.8vh .6vw;resize:vertical}
+.p-notes .tr{margin-top:1vh;font-size:13px;opacity:.75}
+.p-notes .tr b{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.12em;opacity:.7}
+.p-bar{grid-column:1/3;display:flex;flex-wrap:wrap;gap:.5vw;align-items:center}
+.p-bar button{background:transparent;color:#e9e6dc;border:1px solid rgba(255,255,255,.25);font:12px var(--mono);letter-spacing:.06em;padding:.8vh .8vw;cursor:pointer}
+.p-bar button:hover{background:rgba(255,255,255,.08)}
+.p-bar button.on{background:#e9e6dc;color:#0f1630}
+.p-bar .sp{flex:1}
+#p-grid{position:absolute;inset:6vh 2vw 9vh;background:#0f1630;z-index:5;overflow:auto;display:none;grid-template-columns:repeat(5,1fr);gap:1vw;padding:1vh}
+#p-grid.open{display:grid}
+#p-grid .thumb .tn{font-size:10px}
+#p-check{position:absolute;right:2vw;top:6vh;width:30vw;background:#18214a;border:1px solid rgba(255,255,255,.2);padding:2vh 1.4vw;z-index:6;display:none;font-size:13px;line-height:1.8}
+#p-check.open{display:block}
+</style>
+<style>
+body[data-course-gate]:not([data-course-state="active"]) > :not(.course-gate-nav):not(script):not(noscript){display:none!important}
+.course-gate-nav{display:none}body[data-course-gate]:not([data-course-state="active"])>.course-gate-nav{display:flex!important;flex-wrap:wrap;align-items:center;gap:18px;padding:16px 24px;background:#0e1015;color:#eef0f6;font:15px/1.5 system-ui,sans-serif;position:relative;z-index:99999}
+.course-gate-nav a{color:#5eb0ff;text-decoration:none}.course-gate-nav strong{margin-right:auto}
+</style></head>
+<body data-course-gate><nav class="course-gate-nav" aria-label="Main navigation"><strong>Dr. Chang CY</strong><a href="../../../index.html">About Me</a><a href="../../index.html">Courses &amp; Modules</a><span id="course-nav-status" role="status">Checking course availability…</span></nav>
+<canvas id="bg"></canvas>
+<div class="deck" id="deck">
+
+<!-- 01 · COVER -->
+<section class="slide hero dark" data-slide-id="cover" data-title="Cover">
+  <div class="chrome"><span>ML Fundamentals</span><span>Module 02</span></div>
+  <div class="fill">
+    <div class="kicker" data-anim="">Training session · Module 02</div>
+    <h1 class="h-hero" data-anim="">Machine learning,<br><em>from the ground up</em></h1>
+    <div class="rule" data-anim="" style="max-width:40vw"></div>
+    <p class="lead" data-anim="" style="max-width:38em">What ML is, how machines learn, and the pipeline that turns a business problem into a working model.</p>
+  </div>
+  <div class="foot"><span>Three acts · 30 minutes</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 02 · AGENDA -->
+<section class="slide light" data-slide-id="agenda" data-title="Agenda">
+  <div class="chrome"><span>Agenda</span><span>Module 02</span></div>
+  <div class="fill">
+    <h2 class="h-xl" data-anim="" style="margin-bottom:7vh">Three acts, <em>one pipeline</em></h2>
+    <div class="grid-3">
+      <div class="col" data-anim=""><div class="idx">ACT I</div><div class="h-sm">What machine learning is</div>
+        <ul><li>Subsets of AI</li><li>Problem types</li><li>Classical programming vs ML</li><li>When to use ML</li></ul></div>
+      <div class="col" data-anim=""><div class="idx">ACT II</div><div class="h-sm">How machines learn</div>
+        <ul><li>Supervised learning</li><li>Unsupervised learning</li><li>Reinforcement learning</li></ul></div>
+      <div class="col" data-anim=""><div class="idx">ACT III</div><div class="h-sm">The ML pipeline</div>
+        <ul><li>Problem formulation</li><li>Data collection and evaluation</li><li>Data preparation</li><li>Evaluate and tune</li></ul></div>
+    </div>
+  </div>
+  <div class="foot"><span>Agenda</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 03 · ACT I -->
+<section class="slide hero light" data-slide-id="act-1" data-title="Act I">
+  <div class="chrome"><span>Act I</span><span>Module 02</span></div>
+  <div class="fill">
+    <div class="kicker" data-anim="">Act I</div>
+    <h2 class="h-hero" data-anim="">What machine<br>learning <em>is</em></h2>
+    <p class="lead" data-anim="" style="margin-top:4vh;max-width:34em">Where ML sits inside AI, which problems it solves, and when it beats writing rules by hand.</p>
+  </div>
+  <div class="foot"><span>Foundations</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 04 · AI SUBSETS -->
+<section class="slide dark" data-slide-id="ai-subsets" data-title="Subsets of AI">
+  <div class="chrome"><span>Act I · Subsets of AI</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">Three nested ideas</h2>
+  <div class="grid-2-5-7" style="margin-top:6vh;flex:1">
+    <div class="nest" data-anim="">
+      <span class="lab">Artificial intelligence</span>
+      <div class="in1"><span class="lab">Machine learning</span>
+        <div class="in2"><span class="lab">Deep learning</span></div>
+      </div>
+    </div>
+    <div class="defs">
+      <div class="d" data-anim=""><div class="h-sm">Artificial intelligence</div><p class="body">The broad term for teaching machines to think: replicating human intelligence and learning from outcomes.</p><div class="ex"><b>Chess:</b> a machine that plays by rules.</div></div>
+      <div class="d" data-anim=""><div class="h-sm">Machine learning</div><p class="body">Derives the rules from the data itself. Data → Model → Prediction.</p><div class="ex"><b>Chess:</b> a machine that learns from previous games.</div></div>
+      <div class="d" data-anim=""><div class="h-sm">Deep learning</div><p class="body">Learns dynamically, adjusting its actions from continuous feedback through artificial neural networks.</p><div class="ex"><b>Chess:</b> a machine that reacts to the current game in real time.</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>AI ⊃ ML ⊃ DL</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 05 · PROBLEM TYPES -->
+<section class="slide light" data-slide-id="problem-types" data-title="Problem types">
+  <div class="chrome"><span>Act I · Problem types</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">What are you predicting?</h2>
+  <p class="lead" data-anim="" style="margin-top:2vh">Every supervised problem falls into one of three shapes.</p>
+  <div class="grid-3" style="margin-top:7vh">
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="split"></i>01</div><div class="h-sm">Binary classification</div>
+      <p class="body">The target belongs to one of exactly two classes.</p>
+      <div class="ex"><b>Fraudulent</b> / <b>Not fraudulent</b></div></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="network"></i>02</div><div class="h-sm">Multiclass classification</div>
+      <p class="body">The target belongs to one of three or more predefined classes.</p>
+      <div class="ex">Route a support call to:<br><b>Accounting</b> · <b>IT support</b> · <b>Returns</b></div></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="trending-up"></i>03</div><div class="h-sm">Regression</div>
+      <p class="body">The model maps inputs to a continuous numeric value.</p>
+      <div class="ex">Share price tomorrow:<br><b>$113 → $127</b></div></div>
+  </div>
+  <div class="foot"><span>Classification and regression</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 06 · CLASSICAL VS ML -->
+<section class="slide dark" data-slide-id="classical-vs-ml" data-title="Classical programming vs ML">
+  <div class="chrome"><span>Act I · Classical programming vs ML</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">Who writes <em>the rules?</em></h2>
+  <div class="grid-2" style="margin-top:7vh">
+    <div data-anim="">
+      <div class="meta">Classical programming</div>
+      <div class="h-md" style="margin:1.6vh 0 2vh">Humans write the rules</div>
+      <p class="body">Rules come from business requirements and domain knowledge, and programmers must define each one explicitly.</p>
+      <div class="ex" style="margin-top:3vh">“If a customer bought product X,<br>show them product Y.”</div>
+      <div class="rule"></div>
+      <div class="meta" style="opacity:.85">Purchase history + procedures → Recommendations</div>
+    </div>
+    <div class="vrule"></div>
+    <div data-anim="">
+      <div class="meta">Machine learning</div>
+      <div class="h-md" style="margin:1.6vh 0 2vh">The data writes the rules</div>
+      <p class="body">The model uncovers patterns hidden in past data, then applies them to new data for a more informed, adaptive prediction.</p>
+      <div class="ex" style="margin-top:3vh">A unique recommendation<br>for each customer.</div>
+      <div class="rule"></div>
+      <div class="meta" style="opacity:.85">Purchase + sales data → Model + latest purchase → Recommendation</div>
+    </div>
+  </div>
+  <div class="foot"><span>Rules vs patterns</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 07 · WHEN TO USE ML -->
+<section class="slide light" data-slide-id="when-to-use-ml" data-title="When to use ML">
+  <div class="chrome"><span>Act I · When to use ML</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">Use ML when the rules <em>won’t fit</em></h2>
+  <div class="grid-3" style="margin-top:8vh">
+    <div class="col" data-anim="" style="opacity:.75"><div class="idx"><i data-lucide="code"></i>Classical</div><div class="h-sm">Rules can be coded</div>
+      <p class="body">Use classical programming when you can determine the target with:</p>
+      <ul style="margin-top:1.2vh"><li>Simple rules</li><li>Computations</li><li>Predetermined steps, no data-driven learning</li></ul></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="brain"></i>Machine learning</div><div class="h-sm">Rules cannot be coded</div>
+      <p class="body">Many factors influence the answer, and rules overlap or need very fine tuning. Humans can’t write them accurately.</p>
+      <div class="ex"><b>Example:</b> is this email spam?</div></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="maximize-2"></i>Machine learning</div><div class="h-sm">Scaling is not an option</div>
+      <p class="body">The task is too large to do by hand or to keep up with as volume grows.</p>
+      <div class="ex"><b>Examples:</b> recommendations, fraud detection</div></div>
+  </div>
+  <div class="foot"><span>Decision guide</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 08 · ACT II -->
+<section class="slide hero dark" data-slide-id="act-2" data-title="Act II">
+  <div class="chrome"><span>Act II</span><span>Module 02</span></div>
+  <div class="fill">
+    <div class="kicker" data-anim="">Act II</div>
+    <h2 class="h-hero" data-anim="">How machines<br><em>learn</em></h2>
+    <p class="lead" data-anim="" style="margin-top:4vh;max-width:34em">Three algorithm families, separated by one question: what do you already know about the answer?</p>
+  </div>
+  <div class="foot"><span>Algorithm types</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 09 · ALGORITHM TYPES -->
+<section class="slide light" data-slide-id="algorithm-types" data-title="Algorithm types">
+  <div class="chrome"><span>Act II · Algorithm types</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">Three ways to learn</h2>
+  <div class="grid-3" style="margin-top:7vh">
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="tag"></i>Supervised</div><div class="h-sm">Learns from labeled data</div>
+      <p class="body">You know the inputs and the outputs. The model learns the mapping, then predicts labels for new data. Covers classification and regression.</p>
+      <div class="ex"><b>Example:</b> fraud / not fraud</div></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="scatter-chart"></i>Unsupervised</div><div class="h-sm">Finds patterns without labels</div>
+      <p class="body">No labels are provided, so the model uncovers structure on its own. A common subcategory is clustering.</p>
+      <div class="ex"><b>Example:</b> cluster customers by purchasing habits to tell large companies from small ones</div></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="repeat"></i>Reinforcement</div><div class="h-sm">Learns by trial and error</div>
+      <p class="body">An agent acts in an environment and learns from feedback. Useful when you know the reward but not how to reach it.</p>
+      <div class="ex"><b>Example:</b> AWS DeepRacer. The car is the agent, the track is the environment, and the goal is a fast lap that stays on the track.</div></div>
+  </div>
+  <div class="foot"><span>Supervised · Unsupervised · Reinforcement</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 10 · ACT III -->
+<section class="slide hero light" data-slide-id="act-3" data-title="Act III">
+  <div class="chrome"><span>Act III</span><span>Module 02</span></div>
+  <div class="fill">
+    <div class="kicker" data-anim="">Act III</div>
+    <h2 class="h-hero" data-anim="">The ML<br><em>pipeline</em></h2>
+    <p class="lead" data-anim="" style="margin-top:4vh;max-width:34em">From a business problem to a deployed model, and the loops that send you back.</p>
+  </div>
+  <div class="foot"><span>End to end</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 11 · PIPELINE -->
+<section class="slide dark" data-slide-id="pipeline" data-title="The ML pipeline">
+  <div class="chrome"><span>Act III · The ML pipeline</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">One path forward, <em>several ways back</em></h2>
+  <div class="pipe" style="margin-top:6vh" data-anim="">
+    <div class="st"><div class="n">01</div><div class="t">Problem formulation</div><div class="s">Turn the business problem into an ML problem</div></div>
+    <div class="st"><div class="n">02</div><div class="t">Collect &amp; label data</div><div class="s">Find the data and the known answers</div></div>
+    <div class="st"><div class="n">03</div><div class="t">Evaluate data</div><div class="s">Quality, coverage, representativeness</div></div>
+    <div class="st"><div class="n">04</div><div class="t">Feature engineering</div><div class="s">Prepare the inputs the model learns from</div></div>
+    <div class="st"><div class="n">05</div><div class="t">Select &amp; train model</div><div class="s">Fit candidate algorithms</div></div>
+    <div class="st"><div class="n">06</div><div class="t">Evaluate model</div><div class="s">Measure against the success metric</div></div>
+    <div class="st gate"><div class="n">07</div><div class="t">Meets business goal?</div><div class="s">Yes → deploy the model</div></div>
+  </div>
+  <div class="loops">
+    <div class="lp" data-anim=""><div class="meta"><i data-lucide="corner-up-left"></i>No · tune model</div>Return from evaluation to selecting and training</div>
+    <div class="lp" data-anim=""><div class="meta"><i data-lucide="corner-up-left"></i>No · feature augmentation</div>Return to feature engineering</div>
+    <div class="lp" data-anim=""><div class="meta"><i data-lucide="corner-up-left"></i>No · data augmentation</div>Return to collecting and labeling data</div>
+    <div class="lp" data-anim=""><div class="meta"><i data-lucide="refresh-cw"></i>After deploy · new data</div>Retrain: feed new data back into evaluation</div>
+  </div>
+  <div class="foot"><span>Pipeline overview</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 12 · PROBLEM FORMULATION -->
+<section class="slide light" data-slide-id="problem-formulation" data-title="Problem formulation">
+  <div class="chrome"><span>Act III · 01 Problem formulation</span><span>Module 02</span></div>
+  <div class="grid-2-5-7" style="flex:1;align-items:center">
+    <div>
+      <div class="kicker" data-anim="">Step 01</div>
+      <h2 class="h-xl" data-anim="">Start with the <em>business problem</em></h2>
+      <p class="lead" data-anim="" style="margin-top:3vh">Then translate it into an ML problem, and choose the simplest solution that works.</p>
+      <div class="callout" data-anim="" style="margin-top:5vh">Can ML solve it at all, or would a traditional approach make more sense?<span class="callout-src">Ask this first</span></div>
+    </div>
+    <div class="col" data-anim="">
+      <div class="idx">Critical questions</div>
+      <ul>
+        <li>How is this task done today?</li>
+        <li>How will the business measure success?</li>
+        <li>How will the solution be used?</li>
+        <li>Do similar solutions exist that you can learn from?</li>
+        <li>What assumptions have been made?</li>
+        <li>Who are the domain experts?</li>
+        <li>Supervised or unsupervised? Do you have labeled data?</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Frame before you build</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 13 · FRAUD EXAMPLE -->
+<section class="slide dark" data-slide-id="fraud-example" data-title="Example: credit card fraud">
+  <div class="chrome"><span>Act III · Worked example</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">Example: <em>credit card fraud</em></h2>
+  <div class="chain" style="margin-top:8vh">
+    <div class="c" data-anim=""><div class="meta"><i data-lucide="alert-triangle"></i>The problem</div><div class="h-sm">Members are leaving</div>
+      <p class="body">More customers are ending their membership, and fraudulent transactions are rising. Goal: identify fraud before the transaction processes.</p></div>
+    <div class="c" data-anim=""><div class="meta"><i data-lucide="target"></i>Intended outcome</div><div class="h-sm">Keep members</div>
+      <p class="body">Reduce the number of customers who end their membership because of fraud.</p></div>
+    <div class="c" data-anim=""><div class="meta"><i data-lucide="ruler"></i>Make it measurable</div><div class="h-sm">10% in 6 months</div>
+      <p class="body">Success means a 10% reduction in customers filing fraud claims within a 6-month period.</p></div>
+    <div class="c" data-anim=""><div class="meta"><i data-lucide="binary"></i>The ML problem</div><div class="h-sm">Binary classification</div>
+      <p class="body">The model outputs whether each transaction is <b>fraudulent</b> or <b>not fraudulent</b>.</p></div>
+  </div>
+  <div class="foot"><span>Qualitative → quantitative → ML</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 14 · DATA SOURCES -->
+<section class="slide light" data-slide-id="data-sources" data-title="Data sources and considerations">
+  <div class="chrome"><span>Act III · 02 Data collection</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">Where the data <em>comes from</em></h2>
+  <div class="grid-3" style="margin-top:5vh">
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="database"></i>Private</div><p class="body">Data in your existing systems, from log files to customer invoice databases. It's often spread across many systems.</p></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="building-2"></i>Commercial</div><p class="body">Subscription data from providers such as Reuters, Change Healthcare, Dun &amp; Bradstreet and Foursquare.</p></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="cloud-download"></i>Open source</div><p class="body">Public datasets hosted by AWS, Kaggle and the UC Irvine ML Repository, plus government and health organizations.</p></div>
+  </div>
+  <div class="meta" data-anim="" style="margin-top:6vh;margin-bottom:1.6vh">Five data considerations</div>
+  <div class="grid-5" data-anim="">
+    <div class="col"><div class="idx">01</div><div class="h-sm" style="font-size:min(1.3vw,2.5vh)">Understand the data</div></div>
+    <div class="col"><div class="idx">02</div><div class="h-sm" style="font-size:min(1.3vw,2.5vh)">Get a domain expert</div></div>
+    <div class="col"><div class="idx">03</div><div class="h-sm" style="font-size:min(1.3vw,2.5vh)">Evaluate data quality</div></div>
+    <div class="col"><div class="idx">04</div><div class="h-sm" style="font-size:min(1.3vw,2.5vh)">Identify features &amp; labels</div></div>
+    <div class="col"><div class="idx">05</div><div class="h-sm" style="font-size:min(1.3vw,2.5vh)">Identify labeled-data needs</div></div>
+  </div>
+  <div class="foot"><span>Data sources</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 15 · REPRESENTATIVE DATA (STAT) -->
+<section class="slide hero dark" data-slide-id="representative-data" data-title="Representative data">
+  <div class="chrome"><span>Act III · Get a domain expert</span><span>Module 02</span></div>
+  <div class="fill">
+    <div class="kicker" data-anim="">Representative data</div>
+    <div class="grid-2" style="align-items:end">
+      <div class="stat" data-anim=""><div class="nb">3<small>%</small></div><div class="meta" style="margin-top:2vh">Fraud in real transactions</div></div>
+      <div class="vrule"></div>
+      <div class="stat" data-anim=""><div class="nb">0.4<small>%</small></div><div class="meta" style="margin-top:2vh">Fraud in the training set</div></div>
+    </div>
+    <p class="lead" data-anim="" style="margin-top:6vh;max-width:40em">If training data doesn't look like production, the model can't learn the pattern it will face. You need enough positive (fraud) and negative (not fraud) examples.</p>
+  </div>
+  <div class="foot"><span>Mind the gap</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 16 · FEATURES & LABELS -->
+<section class="slide light" data-slide-id="features-labels" data-title="Features and labels">
+  <div class="chrome"><span>Act III · Features and labels</span><span>Module 02</span></div>
+  <div class="grid-2-5-7" style="flex:1;align-items:center">
+    <div>
+      <h2 class="h-xl" data-anim="">Features in, <em>label</em> out</h2>
+      <p class="body" data-anim="" style="margin-top:3vh"><b>Feature:</b> an attribute that helps identify patterns and predict answers, such as transaction date, vendor or amount.</p>
+      <p class="body" data-anim="" style="margin-top:1.6vh"><b>Label:</b> the answer you want the model to predict. Data where you already know the answer is <i>labeled data</i>.</p>
+      <div class="callout" data-anim="" style="margin-top:4vh">Labeling can be arduous. For autonomous driving, every car, sign and road must be labeled precisely.<span class="callout-src">Do you need a lot of labeled data?</span></div>
+    </div>
+    <div data-anim="">
+      <div class="tag-row"><span>Features</span><span>Label (already known)</span></div>
+      <table class="tbl">
+        <thead><tr><th>Customer</th><th>Date</th><th>Vendor</th><th>Amount</th><th class="lbl">Was this fraud?</th></tr></thead>
+        <tbody>
+          <tr><td>ABC</td><td>10/5</td><td>Store 1</td><td>10.99</td><td class="lbl">No</td></tr>
+          <tr><td>DEF</td><td>10/5</td><td>Store 2</td><td>999.99</td><td class="lbl">Yes</td></tr>
+          <tr><td>GHI</td><td>10/5</td><td>Store 1</td><td>15.00</td><td class="lbl">No</td></tr>
+          <tr><td>JKL</td><td>10/6</td><td>Store 2</td><td>699.99</td><td class="lbl">?</td></tr>
+          <tr><td>MNO</td><td>10/6</td><td>Store 1</td><td>999.99</td><td class="lbl">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span>Anatomy of a dataset</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 17 · PREPARING DATA -->
+<section class="slide dark" data-slide-id="preparing-data" data-title="Preparing data">
+  <div class="chrome"><span>Act III · 03 Data preparation</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">Clean data <em>before</em> you train</h2>
+  <p class="lead" data-anim="" style="margin-top:2vh">Dirty data (errors, duplicates, the wrong collection method) leads to wrong results or a model that can't run.</p>
+  <div class="grid-4" style="margin-top:6vh">
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="hash"></i>01</div><div class="h-sm">Encoding</div>
+      <p class="body">Most algorithms need numbers. Encode ordered categories as values.</p><div class="ex">Low=1 · Medium=2<br>High=3 · Very high=4</div></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="eraser"></i>02</div><div class="h-sm">Cleaning</div>
+      <p class="body">Standardize strings, normalize scales and split columns that hold multiple items.</p><div class="ex">“Med.” → “Medium”</div></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="circle-dashed"></i>03</div><div class="h-sm">Missing data</div>
+      <p class="body">Most algorithms can't handle missing values automatically. Delete the rows or impute meaningful values.</p></div>
+    <div class="col" data-anim=""><div class="idx"><i data-lucide="scan-search"></i>04</div><div class="h-sm">Outliers</div>
+      <p class="body">Points far from the rest. They can add richness, but they can also skew accuracy.</p><div class="ex">Univariate · Multivariate</div></div>
+  </div>
+  <div class="foot"><span>Four considerations</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 18 · 80/10/10 -->
+<section class="slide hero light" data-slide-id="data-split" data-title="80 / 10 / 10 split">
+  <div class="chrome"><span>Act III · 04 Evaluate and tune</span><span>Module 02</span></div>
+  <div class="fill">
+    <div class="kicker" data-anim="">The normal split</div>
+    <div class="grid-3" style="grid-template-columns:2.2fr 1fr 1fr">
+      <div class="stat" data-anim=""><div class="nb">80<small>%</small></div><div class="h-sm" style="margin-top:1.6vh">Training</div><p class="body">The data the model learns from.</p></div>
+      <div class="stat" data-anim=""><div class="nb" style="font-size:min(7vw,14vh)">10<small>%</small></div><div class="h-sm" style="margin-top:1.6vh">Validation</div><p class="body">An unbiased check of model fit during tuning.</p></div>
+      <div class="stat" data-anim=""><div class="nb" style="font-size:min(7vw,14vh)">10<small>%</small></div><div class="h-sm" style="margin-top:1.6vh">Test</div><p class="body">Known values, held back until after tuning.</p></div>
+    </div>
+    <div class="split-bar" data-anim=""><span></span><span></span><span></span></div>
+    <p class="lead" data-anim="">Never use the test data for training or validation. It's your best estimate of how the model will do on new data.</p>
+  </div>
+  <div class="foot"><span>Hold out to measure</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 19 · SUCCESS METRIC -->
+<section class="slide dark" data-slide-id="success-metric" data-title="Success metric">
+  <div class="chrome"><span>Act III · Success metric</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="">The model metric must <em>serve</em> the business</h2>
+  <div class="flow" style="margin-top:8vh">
+    <div class="box" data-anim=""><div class="meta">Business problem</div><div class="h-md" style="margin-top:2vh">Fraudulent credit card transactions</div></div>
+    <div class="arr" data-anim=""><i data-lucide="arrow-right"></i></div>
+    <div class="box mid" data-anim=""><div class="meta">Model metric</div><div class="h-md" style="margin-top:2vh">Linked to the business metric as closely as possible</div></div>
+    <div class="arr" data-anim=""><i data-lucide="arrow-right"></i></div>
+    <div class="box" data-anim=""><div class="meta">Success metric</div><div class="h-md" style="margin-top:2vh">10% fewer fraud claims in 6 months</div></div>
+  </div>
+  <p class="lead" data-anim="" style="margin-top:6vh">You defined the business metric during problem formulation. Choose a model metric that tracks it, and the two will often correlate highly.</p>
+  <div class="foot"><span>Close the loop</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 20 · TAKEAWAYS -->
+<section class="slide light" data-slide-id="takeaways" data-title="Takeaways">
+  <div class="chrome"><span>Recap</span><span>Module 02</span></div>
+  <h2 class="h-xl" data-anim="" style="margin-bottom:5vh">Five things to <em>remember</em></h2>
+  <div class="takes">
+    <div class="tk" data-anim=""><div class="nb">1</div><div class="h-sm">ML derives rules from data. Use it when rules can’t be coded or the task won’t scale by hand.</div></div>
+    <div class="tk" data-anim=""><div class="nb">2</div><div class="h-sm">Name the problem type: binary classification, multiclass classification or regression.</div></div>
+    <div class="tk" data-anim=""><div class="nb">3</div><div class="h-sm">Your labels decide the family: supervised, unsupervised or reinforcement.</div></div>
+    <div class="tk" data-anim=""><div class="nb">4</div><div class="h-sm">Most of the work is data: make it representative, labeled and clean.</div></div>
+    <div class="tk" data-anim=""><div class="nb">5</div><div class="h-sm">Hold back test data, and tie the model metric to the business outcome.</div></div>
+  </div>
+  <div class="foot"><span>Takeaways</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+<!-- 21 · CLOSING -->
+<section class="slide hero dark" data-slide-id="closing" data-title="Closing">
+  <div class="chrome"><span>Closing</span><span>Module 02</span></div>
+  <div class="fill">
+    <div class="kicker" data-anim="">One sentence to keep</div>
+    <p class="quote" data-anim="">Start with the business problem.<br><em>End</em> with the business metric.</p>
+    <div class="rule" data-anim="" style="max-width:30vw;margin-top:6vh"></div>
+    <div class="h-md" data-anim="">Questions?</div>
+  </div>
+  <div class="foot"><span>Thank you</span><span class="rule-s"></span><span class="pg"></span></div>
+</section>
+
+</div>
+
+<div class="progress chrome-ui" id="progress"></div>
+<div class="hint chrome-ui">← → navigate · ESC overview · P presenter · B static</div>
+<div id="overview"><div class="og" id="og"></div></div>
+<div id="screen"></div>
+<canvas id="ink"></canvas>
+<div id="laser"></div>
+
+<div id="presenter">
+  <div class="p-top">
+    <span><span class="p-dot" id="p-sync"></span><span id="p-sync-t">Audience offline</span></span>
+    <span class="ttl" id="p-title"></span>
+    <span id="p-pos"></span>
+  </div>
+  <div class="p-cur" id="p-cur"><iframe id="if-cur" title="Current slide"></iframe><canvas class="pad" id="p-pad"></canvas></div>
+  <div class="p-side">
+    <div><div class="p-lbl">Next</div><div class="p-next"><iframe id="if-next" title="Next slide"></iframe></div></div>
+    <div>
+      <div class="p-lbl">Timer</div>
+      <div class="p-timer"><span class="big" id="t-total">00:00</span><span class="sm" id="t-slide">This slide 0:00 / planned –</span></div>
+      <div class="p-timer"><span class="sm" id="t-plan"></span></div>
+    </div>
+    <div class="p-notes" id="p-notes"></div>
+  </div>
+  <div class="p-bar">
+    <button id="b-prev">← Prev</button><button id="b-next">Next →</button><button id="b-grid">Grid</button>
+    <button id="b-start">Start</button><button id="b-reset">Reset</button><button id="b-log">Rehearsal log</button>
+    <button id="b-auto" title="Auto-advance uses each slide's planned minutes">Auto: off</button>
+    <span class="sp"></span>
+    <button id="b-laser">Laser</button><button id="b-draw">Circle</button><button id="b-clear">Clear ink</button>
+    <button id="b-black">Black</button><button id="b-white">White</button><button id="b-freeze">Freeze</button>
+    <button id="b-check">Pre-show check</button><button id="b-reopen">Reopen audience</button><button id="b-close">Exit (P)</button>
+  </div>
+  <div id="p-grid"></div>
+  <div id="p-check"></div>
+</div>
+
+<script>
+/* ================= SPEAKER NOTES (keyed by data-slide-id) ================= */
+const SPEAKER_NOTES = {
+  "cover":{section:"Opening",minutes:1,purpose:"Set expectations: a practical tour of ML fundamentals.",
+    talk:["Welcome. This is Module 2: the vocabulary and mental models behind every ML project.","We'll move from what ML is, to how it learns, to the pipeline you'd actually run.","Aim: by the end, you can frame a business problem as an ML problem."],
+    transition:"Here's how the 30 minutes break down."},
+  "agenda":{section:"Opening",minutes:1,purpose:"Give the audience a map of the three acts.",
+    talk:["Act I builds the vocabulary. Act II covers the three learning families.","Act III is the longest: the pipeline, with one running example on credit card fraud.","Questions are welcome at the end."],
+    transition:"Let's start with what ML actually is."},
+  "act-1":{section:"Act I · What ML is",minutes:0.5,purpose:"Mark the start of Act I.",
+    talk:["Before tools or algorithms, let's place ML inside the wider field of AI."],
+    transition:"Three nested ideas."},
+  "ai-subsets":{section:"Act I · What ML is",minutes:1.5,purpose:"Show that AI ⊃ ML ⊃ DL, using chess as a single thread.",
+    talk:["AI is the umbrella: any machine that mimics human intelligence. A chess engine that follows rules counts.","ML is a subset: the machine derives the rules from data, like learning from previous games. Data → model → prediction.","Deep learning is a subset of ML: neural networks that keep adjusting from continuous feedback, reacting to the game in front of them."],
+    transition:"Once you're doing ML, the next question is: what kind of answer do you want?"},
+  "problem-types":{section:"Act I · What ML is",minutes:1.5,purpose:"Introduce the three problem types.",
+    talk:["Binary classification has two possible answers, such as fraudulent or not.","Multiclass has three or more, such as routing a call to accounting, IT support or returns.","Regression predicts a number, such as a share price moving from $113 to $127.","Ask the room: which type is 'will this customer churn?'"],
+    transition:"Why not just write code for these? Let's compare."},
+  "classical-vs-ml":{section:"Act I · What ML is",minutes:1.5,purpose:"Contrast human-written rules with rules learned from data.",
+    talk:["Classical programming: people write every rule. 'Bought X, so show Y.'","ML: feed in history (purchases, sales data) and the model finds the patterns.","The result is personalized, adaptive recommendations instead of one rule for everyone."],
+    transition:"So when should you actually pick ML?"},
+  "when-to-use-ml":{section:"Act I · What ML is",minutes:1.5,purpose:"Give a simple decision guide for ML vs classical programming.",
+    talk:["If simple rules, computations or fixed steps solve it, use classical programming. It's cheaper and clearer.","Use ML when the rules can't be coded, for example spam with too many overlapping factors.","Also use ML when scale rules out doing the task by hand."],
+    transition:"Now: how do these machines actually learn?"},
+  "act-2":{section:"Act II · How machines learn",minutes:0.5,purpose:"Mark the start of Act II.",
+    talk:["The family you pick depends on what you know about the answer up front."],
+    transition:"Three families."},
+  "algorithm-types":{section:"Act II · How machines learn",minutes:1.5,purpose:"Explain supervised, unsupervised and reinforcement learning.",
+    talk:["Supervised: you have labeled examples. Fraud detection is the classic case.","Unsupervised: no labels. The model finds structure itself, often through clustering, such as grouping customers by purchasing habits.","Reinforcement: an agent learns by trial and error toward a reward. In AWS DeepRacer, the car learns to lap the track fast without leaving it."],
+    transition:"With the vocabulary in place, let's run an actual project."},
+  "act-3":{section:"Act III · The ML pipeline",minutes:0.5,purpose:"Mark the start of Act III.",
+    talk:["This is where most real effort goes. We'll follow credit card fraud from start to finish."],
+    transition:"Here's the whole pipeline on one slide."},
+  "pipeline":{section:"Act III · The ML pipeline",minutes:2,purpose:"Show the full pipeline and its feedback loops.",
+    talk:["The forward path runs from formulation, through data and features, to training and evaluation.","The gate: does it meet the business goal? If yes, deploy.","If not, loop back: tune the model, augment features, or augment data.","After deployment, new data feeds retraining. The pipeline never really ends."],
+    transition:"Step one is the one most teams rush."},
+  "problem-formulation":{section:"Act III · The ML pipeline",minutes:1.5,purpose:"Stress starting from the business problem and asking the critical questions.",
+    talk:["Always start with the business problem, not the algorithm.","Walk through the questions: how is the task done today, how will success be measured, who are the domain experts?","Check first whether ML is needed at all, and whether you have labeled data. Then pick the simplest solution."],
+    transition:"Let's apply this to a real case."},
+  "fraud-example":{section:"Act III · The ML pipeline",minutes:2,purpose:"Walk the fraud example from qualitative problem to ML problem.",
+    talk:["We noticed members leaving, and fraud rising at the same time.","The outcome we want is fewer members leaving because of fraud.","Make it measurable: a 10% reduction in fraud claims within 6 months.","The model outputs fraud or not fraud, so this is binary classification, which is supervised."],
+    transition:"Now we need data to train on."},
+  "data-sources":{section:"Act III · The ML pipeline",minutes:1.5,purpose:"Cover data sources and the five data considerations.",
+    talk:["There are three sources: private data in your own systems, commercial data you subscribe to, and open-source datasets.","Ask what data you need, whether you can access it, how much exists, and where it lives.","Then work through the five considerations, from understanding the data to deciding how much labeled data you need."],
+    transition:"Here's why the domain expert matters."},
+  "representative-data":{section:"Act III · The ML pipeline",minutes:1,purpose:"Make the representativeness point land with a single contrast.",
+    talk:["In reality, about 3% of transactions are fraud. In this training set, only 0.4%.","With so few fraud examples, the model struggles to learn the pattern it will face in production.","Domain experts help you spot gaps like this early."],
+    transition:"What does a training row actually contain?"},
+  "features-labels":{section:"Act III · The ML pipeline",minutes:1,purpose:"Define features and labels using the fraud table.",
+    talk:["Features are the inputs: customer, date, vendor and amount.","The label is the known answer: was this fraud?","Point at the '?' row. That's what the model will predict.","Labeling can be expensive. Autonomous driving needs every object labeled precisely."],
+    transition:"Raw rows like these are rarely ready to use."},
+  "preparing-data":{section:"Act III · The ML pipeline",minutes:2,purpose:"Explain the four data preparation considerations.",
+    talk:["Encoding: convert categories to numbers. Ordered categories map naturally, such as Low=1 through Very high=4.","Cleaning: unify strings like 'Med.' vs 'Medium', put variables on a common scale, and split columns that hold multiple items.","Missing data: delete the rows or impute values. Most algorithms can't handle gaps on their own.","Outliers: decide whether they're signal or noise. They come in univariate and multivariate forms."],
+    transition:"Once trained and tuned, how do we know it works?"},
+  "data-split":{section:"Act III · The ML pipeline",minutes:1,purpose:"Teach the standard 80/10/10 split and the role of each part.",
+    talk:["80% for training, 10% for validation during tuning, and 10% for the final test.","Test data has known values and stays untouched until tuning is done.","If the model does well on test data, it will likely do well on new data."],
+    transition:"And 'well' has to mean something to the business."},
+  "success-metric":{section:"Act III · The ML pipeline",minutes:1,purpose:"Connect the model metric back to the business success metric.",
+    talk:["We started with a business problem: fraudulent transactions.","We defined success as 10% fewer fraud claims in 6 months.","The model metric in the middle should be as closely linked to that as possible."],
+    transition:"Let's pull it all together."},
+  "takeaways":{section:"Closing",minutes:1,purpose:"Recap the five essentials.",
+    talk:["Read the five points quickly. Each maps to a section we covered.","Invite the audience to pick the one they found least obvious."],
+    transition:"One sentence to leave with."},
+  "closing":{section:"Closing",minutes:1,purpose:"Leave one memorable line and open for questions.",
+    talk:["Start with the business problem and end with the business metric. Everything in between is the pipeline.","Open the floor for questions."],
+    transition:""}
+};
+</script>
+
+<script>
+(()=>{
+let params;try{params=new URLSearchParams(location.search)}catch(e){params=new URLSearchParams('')}
+const MODE=params.has('preview')?'preview':params.has('audience')?'audience':'main';
+document.body.classList.add(MODE);
+const slides=[...document.querySelectorAll('#deck .slide')];
+const ids=slides.map(s=>s.dataset.slideId);
+const N=slides.length;
+let cur=0, frozen=false, presOpen=false, pendingIdx=null;
+let bc=null;try{bc=('BroadcastChannel' in window)?new BroadcastChannel('ml-fundamentals-deck'):null}catch(e){bc=null}
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+const send=m=>{try{bc&&bc.postMessage(m)}catch(e){}};
+
+// page numbers + anim delays
+slides.forEach((s,i)=>{
+  s.querySelectorAll('.pg').forEach(p=>p.textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'));
+  s.querySelectorAll('[data-anim]').forEach((el,k)=>el.style.setProperty('--d',(0.08+k*0.09).toFixed(2)+'s'));
+});
+try{if(window.lucide) lucide.createIcons()}catch(e){}
+
+/* ---------- WebGL contour-fluid background ---------- */
+const cv=document.getElementById('bg');
+let gl=null,prog,uR,uT,uC1,uC2,raf=0,lowPower=false;
+const cols={dark:[[.086,.141,.29],[.30,.38,.58]],light:[[.949,.937,.902],[.80,.80,.84]]};
+let colTarget=cols.dark,colNow=JSON.parse(JSON.stringify(cols.dark));
+function initGL(){
+  if(MODE==='preview')return;
+  try{gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:false})}catch(e){gl=null}
+  if(!gl)return;
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision mediump float;uniform vec2 r;uniform float t;uniform vec3 c1;uniform vec3 c2;
+  float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+  float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+  float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p*=2.03;a*=.5;}return v;}
+  void main(){vec2 uv=gl_FragCoord.xy/r;vec2 p=uv*vec2(r.x/r.y,1.)*1.8;
+    float q=fbm(p+t*.02);float w=fbm(p+3.5*q+vec2(1.7,9.2)+t*.035);float v=fbm(p+3.5*w);
+    float l=abs(fract(v*11.)-.5);float line=1.-smoothstep(.0,.06,l);
+    vec3 col=mix(c1,c2,smoothstep(.25,.85,v)*.55);col=mix(col,c2,line*.35);
+    gl_FragColor=vec4(col,1.);}`;
+  const mk=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+  prog=gl.createProgram();gl.attachShader(prog,mk(gl.VERTEX_SHADER,vs));gl.attachShader(prog,mk(gl.FRAGMENT_SHADER,fs));gl.linkProgram(prog);gl.useProgram(prog);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(prog,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  uR=gl.getUniformLocation(prog,'r');uT=gl.getUniformLocation(prog,'t');uC1=gl.getUniformLocation(prog,'c1');uC2=gl.getUniformLocation(prog,'c2');
+  resize();addEventListener('resize',resize);loop();
+}
+function resize(){if(!gl)return;const d=Math.min(devicePixelRatio||1,1.5)*.6;cv.width=innerWidth*d;cv.height=innerHeight*d;gl.viewport(0,0,cv.width,cv.height)}
+const t0=performance.now();
+function draw(){
+  for(let a=0;a<2;a++)for(let k=0;k<3;k++)colNow[a][k]+= (colTarget[a][k]-colNow[a][k])*.06;
+  gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(performance.now()-t0)/1000);
+  gl.uniform3fv(uC1,colNow[0]);gl.uniform3fv(uC2,colNow[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+}
+function loop(){if(lowPower||!gl)return;draw();raf=requestAnimationFrame(loop)}
+
+/* ---------- navigation ---------- */
+function go(i,opt={}){
+  i=Math.max(0,Math.min(N-1,i));
+  if(MODE==='audience'&&frozen&&!opt.force){pendingIdx=i;return}
+  slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',k<i)});
+  cur=i;
+  const s=slides[i];
+  document.body.classList.toggle('on-hero',s.classList.contains('hero'));
+  document.body.classList.toggle('on-dark',s.classList.contains('dark'));
+  colTarget=s.classList.contains('dark')?cols.dark:cols.light;
+  document.getElementById('progress').style.width=((i+1)/N*100)+'%';
+  document.getElementById('progress').style.color=s.classList.contains('dark')?'var(--paper)':'var(--ink)';
+  if(MODE!=='preview'){try{history.replaceState(null,'','#'+ids[i])}catch(e){}}
+  if(MODE==='main'&&!opt.silent) send({type:'goto',i});
+  if(MODE==='main') onPresenterSlide();
+}
+const next=()=>go(cur+1),prev=()=>go(cur-1);
+let startIdx=0;try{startIdx=Math.max(0,ids.indexOf(decodeURIComponent(location.hash.slice(1))))}catch(e){}
+go(startIdx,{silent:true});
+try{initGL()}catch(e){gl=null}
+
+if(MODE==='preview'){
+  addEventListener('message',e=>{if(e.data&&e.data.type==='goto')go(e.data.i,{silent:true});});
+  return; // previews are passive
+}
+
+let wheelLock=0;
+addEventListener('wheel',e=>{if(presOpen||ovOpen)return;const now=Date.now();if(now-wheelLock<700)return;if(Math.abs(e.deltaY)+Math.abs(e.deltaX)<20)return;wheelLock=now;(e.deltaY+e.deltaX>0)?next():prev()},{passive:true});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)(dx<0?next():prev());tx=null});
+
+/* ---------- overview (ESC) ---------- */
+let ovOpen=false;
+function buildThumbs(container,onPick){
+  container.innerHTML='';
+  slides.forEach((s,i)=>{
+    const t=document.createElement('div');t.className='thumb'+(i===cur?' cur':'');
+    const inner=document.createElement('div');inner.className='ti';
+    const c=s.cloneNode(true);c.classList.add('active');c.classList.remove('past');inner.appendChild(c);t.appendChild(inner);
+    const n=document.createElement('span');n.className='tn';n.textContent=String(i+1).padStart(2,'0')+' · '+(s.dataset.title||'');t.appendChild(n);
+    t.onclick=()=>onPick(i);container.appendChild(t);
+  });
+  requestAnimationFrame(()=>container.querySelectorAll('.thumb').forEach(t=>{t.querySelector('.ti').style.transform='scale('+(t.clientWidth/innerWidth)+')'}));
+}
+function toggleOverview(force){
+  ovOpen=force!==undefined?force:!ovOpen;
+  const ov=document.getElementById('overview');ov.classList.toggle('open',ovOpen);
+  if(ovOpen)buildThumbs(document.getElementById('og'),i=>{toggleOverview(false);go(i)});
+}
+
+/* ---------- low power ---------- */
+function toggleLowPower(){lowPower=!lowPower;document.body.classList.toggle('low-power',lowPower);if(lowPower){cancelAnimationFrame(raf);if(gl)draw()}else loop();
+  if(MODE==='main')send({type:'lowpower',on:lowPower})}
+
+/* ---------- audience ---------- */
+const scr=document.getElementById('screen'),laser=document.getElementById('laser'),ink=document.getElementById('ink');
+const ictx=ink.getContext('2d');function sizeInk(){ink.width=innerWidth;ink.height=innerHeight}sizeInk();addEventListener('resize',sizeInk);
+function drawStroke(pts){if(pts.length<2)return;ictx.strokeStyle='#ff2a2a';ictx.lineWidth=4;ictx.lineCap='round';ictx.lineJoin='round';ictx.beginPath();
+  pts.forEach((p,k)=>{const x=p[0]*ink.width,y=p[1]*ink.height;k?ictx.lineTo(x,y):ictx.moveTo(x,y)});ictx.stroke()}
+if(MODE==='audience'&&bc){
+  bc.onmessage=e=>{const m=e.data;if(!m)return;
+    if(m.type==='goto'){ictx.clearRect(0,0,ink.width,ink.height);go(m.i)}
+    else if(m.type==='screen'){scr.className=m.mode||''}
+    else if(m.type==='freeze'){frozen=m.on;if(!frozen&&pendingIdx!=null){go(pendingIdx,{force:true});pendingIdx=null}}
+    else if(m.type==='laser'){if(m.x==null){laser.style.display='none'}else{laser.style.display='block';laser.style.left=(m.x*innerWidth)+'px';laser.style.top=(m.y*innerHeight)+'px'}}
+    else if(m.type==='stroke'){drawStroke(m.pts)}
+    else if(m.type==='clear'){ictx.clearRect(0,0,ink.width,ink.height)}
+    else if(m.type==='lowpower'){if(m.on!==lowPower)toggleLowPower()}
+    else if(m.type==='ping'){send({type:'pong',i:cur,frozen})}
+    else if(m.type==='state'){frozen=m.frozen;scr.className=m.screen||'';go(m.i,{force:true})}
+  };
+  send({type:'hello'});
+}
+
+/* ---------- presenter (main window) ---------- */
+let audWin=null,lastPong=0;
+const P=id=>document.getElementById(id);
+const fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+let timerOn=false,elapsed=0,slideElapsed=0,lastTick=0,rehearsal={},autoOn=false,screenMode='',frozenMain=false,laserOn=false,drawOn=false;
+const planned=ids.map(id=>(SPEAKER_NOTES[id]||{}).minutes||0);
+const totalPlanned=planned.reduce((a,b)=>a+b,0);
+function previewSrc(){return location.pathname+'?preview=1'}
+function setupPreviews(){
+  const a=P('if-cur'),b=P('if-next');
+  if(!a.src){a.src=previewSrc()+'#'+ids[cur];b.src=previewSrc()+'#'+ids[Math.min(cur+1,N-1)];
+    a.onload=()=>a.contentWindow.postMessage({type:'goto',i:cur},'*');b.onload=()=>b.contentWindow.postMessage({type:'goto',i:Math.min(cur+1,N-1)},'*');}
+}
+function onPresenterSlide(){
+  if(!presOpen)return;
+  try{P('if-cur').contentWindow.postMessage({type:'goto',i:cur},'*');P('if-next').contentWindow.postMessage({type:'goto',i:Math.min(cur+1,N-1)},'*')}catch(e){}
+  const id=ids[cur],n=SPEAKER_NOTES[id]||{};
+  P('p-title').textContent=(n.section?n.section+' — ':'')+(slides[cur].dataset.title||id);
+  P('p-pos').textContent=(cur+1)+' / '+N+(cur===N-1?' · last slide':'');
+  const saved=LS.get('mlnotes:'+id);
+  const talk=saved!=null?saved:(n.talk||[]).map(t=>'• '+t).join('\n');
+  P('p-notes').innerHTML='<div class="sec">'+(n.section||'')+'</div><div class="pur">'+(n.purpose||'')+'</div>'+
+    '<textarea id="p-ta" spellcheck="false"></textarea>'+(n.transition?'<div class="tr"><b>NEXT →</b> '+n.transition+'</div>':'');
+  P('p-ta').value=talk;
+  P('p-ta').oninput=e=>LS.set('mlnotes:'+id,e.target.value);
+  slideElapsed=rehearsal[id]||0;updTimer();
+  P('b-next').textContent=cur===N-1?'Restart ↺':'Next →';
+}
+function updTimer(){
+  const id=ids[cur];P('t-total').textContent=fmt(elapsed);
+  P('t-slide').textContent='This slide '+fmt(slideElapsed)+' / planned '+(planned[cur]?fmt(planned[cur]*60):'–');
+  const done=planned.slice(0,cur).reduce((a,b)=>a+b,0);
+  P('t-plan').textContent='Plan: '+totalPlanned+' min total · should be at ~'+fmt(done*60);
+}
+setInterval(()=>{
+  const now=Date.now();
+  if(timerOn){const dt=(now-lastTick)/1000;elapsed+=dt;slideElapsed+=dt;rehearsal[ids[cur]]=slideElapsed;
+    if(autoOn&&planned[cur]&&slideElapsed>=planned[cur]*60&&cur<N-1){go(cur+1)}}
+  lastTick=now;if(presOpen)updTimer();
+  if(presOpen){send({type:'ping'});const ok=now-lastPong<3500&&audWin&&!audWin.closed;P('p-sync').classList.toggle('ok',!!ok);P('p-sync-t').textContent=ok?'Audience in sync':'Audience offline';}
+},500);
+if(bc&&MODE==='main'){bc.onmessage=e=>{const m=e.data;if(!m)return;
+  if(m.type==='pong')lastPong=Date.now();
+  if(m.type==='hello')send({type:'state',i:cur,frozen:frozenMain,screen:screenMode});}}
+function openAudience(){try{audWin=window.open(location.pathname+'?audience=1#'+ids[cur],'ml-deck-audience')}catch(e){audWin=null}}
+function togglePresenter(force){
+  presOpen=force!==undefined?force:!presOpen;P('presenter').classList.toggle('open',presOpen);
+  if(presOpen){setupPreviews();if(!audWin||audWin.closed)openAudience();onPresenterSlide();sizePad()}
+}
+const tgl=(btn,on)=>P(btn).classList.toggle('on',on);
+P('b-prev').onclick=prev;P('b-next').onclick=()=>cur===N-1?go(0):next();
+P('b-start').onclick=()=>{timerOn=!timerOn;lastTick=Date.now();P('b-start').textContent=timerOn?'Pause':'Start';tgl('b-start',timerOn)};
+P('b-reset').onclick=()=>{elapsed=0;slideElapsed=0;rehearsal={};updTimer()};
+P('b-log').onclick=()=>{const g=P('p-check');g.classList.toggle('open');g.innerHTML='<b>Rehearsal log</b><br>'+ids.map((id,i)=>(i+1)+'. '+(slides[i].dataset.title)+' — '+fmt(rehearsal[id]||0)+' / '+fmt(planned[i]*60)).join('<br>')};
+P('b-auto').onclick=()=>{autoOn=!autoOn;P('b-auto').textContent='Auto: '+(autoOn?'on':'off');tgl('b-auto',autoOn)};
+P('b-black').onclick=()=>{screenMode=screenMode==='black'?'':'black';send({type:'screen',mode:screenMode});tgl('b-black',screenMode==='black');tgl('b-white',false)};
+P('b-white').onclick=()=>{screenMode=screenMode==='white'?'':'white';send({type:'screen',mode:screenMode});tgl('b-white',screenMode==='white');tgl('b-black',false)};
+P('b-freeze').onclick=()=>{frozenMain=!frozenMain;send({type:'freeze',on:frozenMain});tgl('b-freeze',frozenMain);if(!frozenMain)send({type:'goto',i:cur})};
+P('b-reopen').onclick=()=>{openAudience();setTimeout(()=>send({type:'state',i:cur,frozen:frozenMain,screen:screenMode}),800)};
+P('b-close').onclick=()=>togglePresenter(false);
+P('b-grid').onclick=()=>{const g=P('p-grid');const o=!g.classList.contains('open');g.classList.toggle('open',o);if(o)buildThumbs(g,i=>{g.classList.remove('open');go(i)})};
+P('b-check').onclick=()=>{const g=P('p-check');g.classList.toggle('open');
+  const ok=(b,t)=>(b?'✓ ':'✗ ')+t;
+  g.innerHTML='<b>Pre-show check</b><br>'+[ok(!!bc,'Sync channel available'),ok(audWin&&!audWin.closed,'Audience window open'),ok(Date.now()-lastPong<3500,'Audience responding'),
+    ok(!!window.lucide,'Icons loaded'),ok((()=>{try{return document.fonts.check('16px "Playfair Display"')}catch(e){return false}})(),'Serif font loaded'),ok(!!gl,'WebGL background'),
+    ok(ids.every(id=>SPEAKER_NOTES[id]),'Notes for all '+N+' slides'),'Planned: '+totalPlanned+' min (≤ 27 of 30)'].join('<br>')};
+P('b-laser').onclick=()=>{laserOn=!laserOn;drawOn=false;tgl('b-laser',laserOn);tgl('b-draw',false);P('p-cur').classList.toggle('laser',laserOn||drawOn);if(!laserOn)send({type:'laser',x:null})};
+P('b-draw').onclick=()=>{drawOn=!drawOn;laserOn=false;tgl('b-draw',drawOn);tgl('b-laser',false);P('p-cur').classList.toggle('laser',laserOn||drawOn);send({type:'laser',x:null})};
+P('b-clear').onclick=()=>{send({type:'clear'});pctx.clearRect(0,0,pad.width,pad.height)};
+const pad=P('p-pad'),pctx=pad.getContext('2d');function sizePad(){const r=pad.getBoundingClientRect();pad.width=r.width;pad.height=r.height}
+addEventListener('resize',()=>presOpen&&sizePad());
+let stroke=null;
+const rel=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};
+pad.onmousemove=e=>{const [x,y]=rel(e);if(laserOn)send({type:'laser',x,y});if(drawOn&&stroke){stroke.push([x,y]);
+  pctx.strokeStyle='#ff2a2a';pctx.lineWidth=3;pctx.beginPath();const a=stroke[stroke.length-2];pctx.moveTo(a[0]*pad.width,a[1]*pad.height);pctx.lineTo(x*pad.width,y*pad.height);pctx.stroke()}};
+pad.onmouseleave=()=>{if(laserOn)send({type:'laser',x:null})};
+pad.onmousedown=e=>{if(drawOn)stroke=[rel(e)]};
+addEventListener('mouseup',()=>{if(stroke){send({type:'stroke',pts:stroke});stroke=null}});
+
+/* ---------- keys ---------- */
+addEventListener('keydown',e=>{
+  if(e.target&&e.target.tagName==='TEXTAREA')return;
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){e.preventDefault();if(MODE==='main')(cur===N-1&&presOpen)?go(0):next()}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();if(MODE==='main')prev()}
+  else if(k==='Home'){if(MODE==='main')go(0)}else if(k==='End'){if(MODE==='main')go(N-1)}
+  else if(k==='Escape'){if(presOpen&&P('p-grid').classList.contains('open'))P('p-grid').classList.remove('open');else toggleOverview()}
+  else if(k==='p'||k==='P'){if(MODE==='main')togglePresenter()}
+  else if(k==='b'||k==='B'){toggleLowPower()}
+});
+})();
+</script>
+
+
+<script defer src="../../../assets/semester.js"></script></body></html>
